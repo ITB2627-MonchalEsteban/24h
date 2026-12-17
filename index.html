@@ -102,6 +102,10 @@
       font-style: normal;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     :focus-visible {
       outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
@@ -214,19 +218,27 @@
       border-bottom: 1px solid var(--border-blue);
     }
 
+    .site-header .container {
+      max-width: 1280px;
+    }
+
     .main-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      max-width: 760px;
+      margin-inline: auto;
       gap: 0.5rem;
       min-height: 76px;
       padding-block: 5px;
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .main-bar {
+        max-width: 1280px;
+        justify-content: center;
         min-height: 96px;
-        gap: 0.75rem;
+        gap: 1.25rem;
       }
     }
 
@@ -242,18 +254,18 @@
       object-fit: contain;
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .brand__img {
         height: 86px;
       }
     }
 
-    /* Navegació d'escriptori (>= 1140px) */
+    /* Navegació d'escriptori (>= 1220px) */
     .main-nav {
       display: none;
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .main-nav {
         display: block;
       }
@@ -262,7 +274,7 @@
     .main-nav__list {
       display: flex;
       align-items: center;
-      gap: 0.1rem;
+      gap: 0.05rem;
     }
 
     .main-nav__item {
@@ -275,8 +287,8 @@
       align-items: center;
       gap: 0.25rem;
       min-height: 44px;
-      padding: 0.45rem 0.52rem;
-      font-size: 0.855rem;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--nexe-navy);
       border-radius: var(--radius-sm);
@@ -335,7 +347,7 @@
       color: var(--nexe-blue);
     }
 
-    /* Accions dreta: DONA + Cistella + Idiomes + Hamburguesa */
+    /* Accions dreta: Regals solidaris + DONA + Cistella + Idiomes + Hamburguesa */
     .header-actions {
       display: flex;
       align-items: center;
@@ -343,9 +355,38 @@
       flex-shrink: 0;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 1220px) {
       .header-actions {
-        gap: 0.5rem;
+        gap: 0.4rem;
+      }
+    }
+
+    .btn-gifts {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background-color: var(--nexe-navy);
+      color: var(--bg-white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color var(--transition);
+    }
+
+    .btn-gifts:hover {
+      background-color: var(--nexe-blue);
+    }
+
+    @media (max-width: 599px) {
+      .btn-gifts {
+        padding: 0.45rem 0.6rem;
+      }
+      .btn-gifts__label {
+        display: none;
       }
     }
 
@@ -393,7 +434,7 @@
       transition: background-color var(--transition), border-color var(--transition);
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .btn-cart {
         padding: 0.45rem 0.65rem;
       }
@@ -408,7 +449,7 @@
       display: none;
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .btn-cart__amount {
         display: inline;
       }
@@ -533,7 +574,7 @@
       background-color: var(--nexe-blue-soft);
     }
 
-    @media (min-width: 1140px) {
+    @media (min-width: 1220px) {
       .btn-menu {
         display: none;
       }
@@ -1460,15 +1501,6 @@
       color: var(--bg-white);
     }
 
-    .cta-strip__btn--gifts {
-      background-color: var(--nexe-navy);
-      color: var(--bg-white);
-    }
-
-    .cta-strip__btn--gifts:hover {
-      background-color: var(--nexe-blue);
-    }
-
     /* =========================================================================
        10. VISTA 2: REGALS SOLIDARIS (BOTIGA)
        ========================================================================= */
@@ -1689,17 +1721,165 @@
       transform: scale(1.04);
     }
 
-    .product-card__fallback {
-      position: absolute;
-      inset: 0;
+    .product-card__media--contain {
+      background: #96896d;
+    }
+
+    .product-card__media--contain img {
+      object-fit: contain;
+    }
+
+    .product-card__media--crop {
+      background: #96896d;
+    }
+
+    .product-card__media--crop img {
+      object-fit: cover;
+      transform: scale(1.12);
+    }
+
+    .product-card:hover .product-card__media--crop img {
+      transform: scale(1.16);
+    }
+
+    /* Selector interactiu de colors (targeta i modal) */
+    .color-picker {
       display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .color-picker__label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--nexe-navy);
+    }
+
+    .color-picker__label strong {
+      color: var(--nexe-blue);
+    }
+
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .color-swatch {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
-      text-align: center;
-      color: var(--bg-white);
-      font-family: var(--font-hand);
-      font-size: 1.25rem;
+      background-color: var(--swatch-bg, #2A6178);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .color-swatch::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--swatch-fg, #DEDDD5);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .color-swatch[aria-checked="true"] {
+      border-color: var(--nexe-navy);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--nexe-orange-aa);
+      transform: scale(1.06);
+    }
+
+    .modal-colors {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .modal-colors[hidden] {
+      display: none;
+    }
+
+    .modal-color-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    @media (min-width: 480px) {
+      .modal-color-options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .modal-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 40px;
+      padding: 0.35rem 0.6rem;
+      border: 1.5px solid var(--border-blue);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: left;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .modal-color-btn:hover {
+      background: var(--nexe-blue-soft);
+      border-color: var(--nexe-blue);
+    }
+
+    .modal-color-btn[aria-checked="true"] {
+      background: var(--nexe-blue-soft);
+      border-color: var(--nexe-orange-aa);
+      color: var(--nexe-navy);
+      font-weight: 700;
+    }
+
+    .modal-color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--swatch-bg, #2A6178);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-color-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--swatch-fg, #DEDDD5);
+    }
+
+    .cart-item__variant {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--nexe-blue-soft);
+      color: var(--nexe-navy);
+      font-size: 0.74rem;
+      font-weight: 600;
     }
 
     .product-badge {
@@ -2053,6 +2233,16 @@
       border: 1px solid var(--border-blue);
     }
 
+    .modal-img--contain {
+      background: #96896d;
+      object-fit: contain;
+    }
+
+    .modal-img--crop {
+      background: #96896d;
+      object-fit: cover;
+    }
+
     .modal-info {
       display: flex;
       flex-direction: column;
@@ -2236,7 +2426,7 @@
         />
       </a>
 
-      <!-- Navegació oficial d'escriptori (>= 1140px) -->
+      <!-- Navegació oficial d'escriptori (>= 1220px) -->
       <nav class="main-nav" aria-label="Navegació principal">
         <ul class="main-nav__list">
           <li class="main-nav__item">
@@ -2291,8 +2481,15 @@
         </ul>
       </nav>
 
-      <!-- Accions dreta: DONA + Cistella + Idiomes (CA / ES / EN) + Hamburguesa -->
+      <!-- Accions dreta: Regals solidaris + DONA + Cistella + Idiomes (CA / ES / EN) + Hamburguesa -->
       <div class="header-actions">
+        <a href="#regals-solidaris" class="btn-gifts" data-nav-view="shop" aria-label="Regals solidaris">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+          </svg>
+          <span class="btn-gifts__label" data-i18n="shopName">Regals solidaris</span>
+        </a>
+
         <a href="https://nexefundacio.org/amics-de-nexe/" target="_blank" rel="noopener noreferrer" class="btn-dona" data-i18n="btnDona">DONA</a>
 
         <button type="button" id="open-cart" class="btn-cart" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-drawer" aria-label="Cistella: 0 productes, 0,00 €">
@@ -2745,18 +2942,12 @@
         </div>
       </section>
 
-      <!-- 1f. Franja CTA Taronja (Col·labora amb Nexe + Regals solidaris) -->
+      <!-- 1f. Franja CTA Taronja -->
       <section class="cta-strip" aria-labelledby="cta-heading">
         <div class="container cta-strip__inner">
           <h2 id="cta-heading" class="cta-strip__title" data-i18n="ctaTitle">Ara, més que mai, ens pots ajudar!</h2>
           <div class="cta-strip__actions">
             <a href="https://nexefundacio.org/collabora-3/" class="cta-strip__btn" data-i18n="ctaCollab">Col·labora amb Nexe</a>
-            <a href="#regals-solidaris" class="cta-strip__btn cta-strip__btn--gifts" data-nav-view="shop">
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
-              </svg>
-              <span data-i18n="shopName">Regals solidaris</span>
-            </a>
           </div>
         </div>
       </section>
@@ -2818,7 +3009,7 @@
             </div>
 
             <div class="toolbar-right">
-              <p id="results-count" class="results-count" aria-live="polite">8 productes</p>
+              <p id="results-count" class="results-count" aria-live="polite">9 productes</p>
               <div class="sort-wrap">
                 <label for="sort-select" data-i18n="sortLabel">Ordenar:</label>
                 <select id="sort-select" class="sort-select">
@@ -2906,7 +3097,6 @@
           </address>
           <div class="footer-quick-links">
             <a href="https://nexefundacio.org/contacte/" class="footer-quick-link" data-i18n="contactLink">Contacte →</a>
-            <a href="#regals-solidaris" class="footer-quick-link" data-nav-view="shop" data-i18n="shopQuickLink">Regals solidaris →</a>
           </div>
         </div>
 
@@ -2988,6 +3178,10 @@
       <div class="modal-info">
         <span id="modal-price" class="modal-price"></span>
         <p id="modal-desc"></p>
+        <div id="modal-colors" class="modal-colors" hidden>
+          <span id="modal-color-label" class="color-picker__label"></span>
+          <div id="modal-color-options" class="modal-color-options" role="radiogroup" aria-labelledby="modal-color-label"></div>
+        </div>
         <div class="modal-qty-row">
           <div class="qty-group">
             <button type="button" id="modal-qty-minus" class="qty-btn" aria-label="Redueix la quantitat">−</button>
@@ -3053,9 +3247,141 @@
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* =====================================================================
-         1. CATÀLEG DE 8 PRODUCTES SOLIDARIS I TRADUCCIONS (CA / ES / EN)
+         1. CATÀLEG DE 9 PRODUCTES SOLIDARIS I TRADUCCIONS (CA / ES / EN)
          ===================================================================== */
+      const KEYCHAIN_VARIANTS = [
+        {
+          id: 'blau-blanc',
+          disc: '#2A6178',
+          giraffe: '#DEDDD5',
+          cropX: '12%',
+          label: { ca: 'Blau (girafa blanca)', es: 'Azul (jirafa blanca)', en: 'Blue (white giraffe)' }
+        },
+        {
+          id: 'taronja-blanc',
+          disc: '#D86E24',
+          giraffe: '#DEDDD5',
+          cropX: '37%',
+          label: { ca: 'Taronja (girafa blanca)', es: 'Naranja (jirafa blanca)', en: 'Orange (white giraffe)' }
+        },
+        {
+          id: 'blanc-blau',
+          disc: '#D3D2CA',
+          giraffe: '#2A6178',
+          cropX: '63%',
+          label: { ca: 'Blanc (girafa blava)', es: 'Blanco (jirafa azul)', en: 'White (blue giraffe)' }
+        },
+        {
+          id: 'blanc-taronja',
+          disc: '#D3D2CA',
+          giraffe: '#D86E24',
+          cropX: '88%',
+          label: { ca: 'Blanc (girafa taronja)', es: 'Blanco (jirafa naranja)', en: 'White (orange giraffe)' }
+        }
+      ];
+
+      function buildKeychainPieceSvg(cx, cy, r, discColor, giraffeColor, uid) {
+        const s = r / 54;
+        return `
+          <g transform="translate(${cx},${cy})">
+            <ellipse cx="${6 * s}" cy="${56 * s}" rx="${44 * s}" ry="${12 * s}" fill="rgba(45,38,24,0.28)" />
+            <circle cx="0" cy="${-108 * s}" r="${17 * s}" fill="none" stroke="url(#metal-${uid})" stroke-width="${4.2 * s}" />
+            <g stroke="url(#metal-${uid})" fill="none" stroke-width="${2.7 * s}" stroke-linecap="round">
+              <ellipse cx="0" cy="${-85 * s}" rx="${3.4 * s}" ry="${7 * s}" />
+              <ellipse cx="0" cy="${-74 * s}" rx="${2.4 * s}" ry="${6.5 * s}" />
+              <ellipse cx="0" cy="${-63 * s}" rx="${3.4 * s}" ry="${7 * s}" />
+              <ellipse cx="0" cy="${-53 * s}" rx="${2.6 * s}" ry="${6 * s}" />
+            </g>
+            <circle cx="0" cy="0" r="${r}" fill="${discColor}" filter="url(#discShadow-${uid})" />
+            <circle cx="0" cy="0" r="${r}" fill="url(#discLight-${uid})" />
+            <circle cx="0" cy="${-45 * s}" r="${2.6 * s}" fill="#8f8268" />
+            <g transform="scale(${s}) translate(-50,-48)" fill="none" stroke="${giraffeColor}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#emboss-${uid})">
+              <path d="M34 14 L36 22 M46 12 L44 21" />
+              <circle cx="33.5" cy="12" r="2.2" fill="${giraffeColor}" stroke="none" />
+              <circle cx="46.5" cy="10.5" r="2.2" fill="${giraffeColor}" stroke="none" />
+              <path d="M28 24 C17 20 14 27 24 31" />
+              <path d="M51 22 C62 16 66 23 55 29" />
+              <path d="M27 24 C34 17 48 18 52 26 C55 34 48 42 37 42 C25 42 21 34 27 24 Z" />
+              <ellipse cx="35" cy="28.5" rx="1.9" ry="2.6" fill="${giraffeColor}" stroke="none" />
+              <ellipse cx="43.5" cy="28.5" rx="1.9" ry="2.6" fill="${giraffeColor}" stroke="none" />
+              <ellipse cx="30" cy="34" rx="3.4" ry="1.6" stroke-width="2.1" />
+              <ellipse cx="47.5" cy="34" rx="3.4" ry="1.6" stroke-width="2.1" />
+              <path d="M35.5 36.5 Q39.5 39.5 43.5 36.5" stroke-width="2.6" />
+              <path d="M44 42 L47 61 L73 61 C79 61 82 66 82 74 L82 81" />
+              <path d="M35 42 L38 81 L46 81 L46 72 L69 72 L69 81 L77 81" />
+              <path d="M53 72 L53 81 M63 72 L63 81" />
+              <path d="M56 61 C56 66 62 66 62 61" stroke-width="3" />
+              <path d="M40 56 C44 56 44 61 40 61" stroke-width="3" />
+            </g>
+          </g>
+        `;
+      }
+
+      function buildKeychainSvgDataUri(variantId = 'all') {
+        const uid = variantId.replace(/[^a-z0-9]/gi, '');
+        const defs = `
+          <defs>
+            <radialGradient id="studioBg-${uid}" cx="50%" cy="38%" r="72%">
+              <stop offset="0%" stop-color="#b4a689" />
+              <stop offset="60%" stop-color="#9e9074" />
+              <stop offset="100%" stop-color="#83765d" />
+            </radialGradient>
+            <linearGradient id="metal-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f2f3f5" />
+              <stop offset="45%" stop-color="#c3c7cc" />
+              <stop offset="75%" stop-color="#8b9096" />
+              <stop offset="100%" stop-color="#e4e6e8" />
+            </linearGradient>
+            <linearGradient id="discLight-${uid}" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+              <stop offset="50%" stop-color="rgba(255,255,255,0)" />
+              <stop offset="100%" stop-color="rgba(0,0,0,0.16)" />
+            </linearGradient>
+            <filter id="discShadow-${uid}" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="2" dy="6" stdDeviation="4" flood-color="#2b2316" flood-opacity="0.32" />
+            </filter>
+            <filter id="emboss-${uid}" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0.8" dy="1.4" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.28" />
+            </filter>
+          </defs>
+        `;
+
+        let body = '';
+        if (variantId === 'all') {
+          const xs = [90, 210, 330, 450];
+          body = KEYCHAIN_VARIANTS.map((v, i) => buildKeychainPieceSvg(xs[i], 235, 52, v.disc, v.giraffe, uid)).join('');
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340">${defs}<rect width="540" height="340" fill="url(#studioBg-${uid})" />${body}</svg>`;
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const v = KEYCHAIN_VARIANTS.find((item) => item.id === variantId) || KEYCHAIN_VARIANTS[0];
+        body = buildKeychainPieceSvg(200, 198, 76, v.disc, v.giraffe, uid);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${defs}<rect width="400" height="300" fill="url(#studioBg-${uid})" />${body}</svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
       const PRODUCTS = [
+        {
+          id: 'clauer-girafa-nexe',
+          name: 'Clauer solidari Girafa Nexe',
+          nameI18n: {
+            ca: 'Clauer solidari Girafa Nexe',
+            es: 'Llavero solidario Jirafa Nexe',
+            en: 'Nexe Giraffe Charity Keychain'
+          },
+          price: 2.00,
+          cat: 'accessoris',
+          badge: 'Accessoris',
+          img: 'clauer.png',
+          fitContain: true,
+          variants: KEYCHAIN_VARIANTS,
+          desc: 'Clauer circular en relleu 3D amb la icònica girafa de Nexe Fundació. Disponible en 4 combinacions de colors corporatius (blau, taronja i blanc).',
+          descI18n: {
+            ca: 'Clauer circular en relleu 3D amb la icònica girafa de Nexe Fundació. Disponible en 4 combinacions de colors corporatius (blau, taronja i blanc).',
+            es: 'Llavero circular en relieve 3D con la icónica jirafa de Nexe Fundació. Disponible en 4 combinaciones de colores corporativos (azul, naranja y blanco).',
+            en: 'Circular 3D-embossed keychain featuring the iconic Nexe Fundació giraffe. Available in 4 corporate color combinations (blue, orange, and white).'
+          }
+        },
         {
           id: 'calendari-2027',
           name: 'Calendari Solidari Nexe 2027',
@@ -3154,7 +3480,7 @@
           shopDesc: 'El 100 % de la recaptació dels nostres regals solidaris es destina directament a millorar la qualitat de vida dels infants amb pluridiscapacitat i les seves famílies a Nexe Fundació.',
           backHome: "Tornar a l'inici", catAll: 'Tots', catNadal: 'Nadal i Calendaris', catAcc: 'Accessoris', catLlibres: 'Llibres i Contes', catCel: 'Celebracions',
           sortLabel: 'Ordenar:', sortFeatured: 'Destacats', sortAsc: 'Preu: menor a major', sortDesc: 'Preu: major a menor',
-          addToCart: 'Afegir a la cistella', quickView: 'Vista ràpida', productsWord: 'productes',
+          addToCart: 'Afegir a la cistella', quickView: 'Vista ràpida', productsWord: 'productes', chooseColor: 'Tria color:',
           trustWord1: 'Per què', trustWord2: 'Regals Solidaris?',
           trust1Title: '100 % solidari', trust1Desc: "Cada euro recaptat finança directament l'atenció precoç, l'escola especialitzada i els programes de Respir i Lleure.",
           trust2Title: 'Recollida a Gràcia o enviament', trust2Desc: 'Pots rebre el teu paquet a domicili o recollir-lo directament a la nostra seu del barri de Gràcia (Barcelona).',
@@ -3192,7 +3518,7 @@
           shopDesc: 'El 100 % de la recaudación de nuestros regalos solidarios se destina directamente a mejorar la calidad de vida de los niños con pluridiscapacidad y sus familias en Nexe Fundació.',
           backHome: 'Volver al inicio', catAll: 'Todos', catNadal: 'Navidad y Calendarios', catAcc: 'Accesorios', catLlibres: 'Libros y Cuentos', catCel: 'Celebraciones',
           sortLabel: 'Ordenar:', sortFeatured: 'Destacados', sortAsc: 'Precio: menor a mayor', sortDesc: 'Precio: mayor a menor',
-          addToCart: 'Añadir a la cesta', quickView: 'Vista rápida', productsWord: 'productos',
+          addToCart: 'Añadir a la cesta', quickView: 'Vista rápida', productsWord: 'productos', chooseColor: 'Elige color:',
           trustWord1: '¿Por qué', trustWord2: 'Regalos Solidarios?',
           trust1Title: '100 % solidario', trust1Desc: 'Cada euro recaudado financia directamente la atención precoz, la escuela especializada y los programas de Respir i Lleure.',
           trust2Title: 'Recogida en Gràcia o envío', trust2Desc: 'Puedes recibir tu paquete a domicilio o recogerlo directamente en nuestra sede del barrio de Gràcia (Barcelona).',
@@ -3230,7 +3556,7 @@
           shopDesc: '100% of proceeds from our charity gifts go directly to improving the quality of life of children with multiple disabilities and their families at Nexe Fundació.',
           backHome: 'Back to home', catAll: 'All', catNadal: 'Christmas & Calendars', catAcc: 'Accessories', catLlibres: 'Books & Stories', catCel: 'Celebrations',
           sortLabel: 'Sort:', sortFeatured: 'Featured', sortAsc: 'Price: low to high', sortDesc: 'Price: high to low',
-          addToCart: 'Add to cart', quickView: 'Quick view', productsWord: 'products',
+          addToCart: 'Add to cart', quickView: 'Quick view', productsWord: 'products', chooseColor: 'Choose color:',
           trustWord1: 'Why choose', trustWord2: 'Charity Gifts?',
           trust1Title: '100% charity', trust1Desc: 'Every euro raised directly funds early care, special education, and Respir i Lleure programs.',
           trust2Title: 'Gràcia pickup or delivery', trust2Desc: 'Get your order delivered at home or pick it up directly at our headquarters in Gràcia (Barcelona).',
@@ -3251,11 +3577,26 @@
       let currentCat = 'all';
       let currentSort = 'featured';
       let cart = [];
+      let clauerLocalAvailable = null; // null: desconegut, true: clauer.png ha carregat, false: usar SVG
+      const selectedCardVariants = { 'clauer-girafa-nexe': KEYCHAIN_VARIANTS[0].id };
+      const cardVariantPicked = { 'clauer-girafa-nexe': false };
 
       try {
         const saved = localStorage.getItem('nexe_unified_cart');
         if (saved) cart = JSON.parse(saved);
       } catch (e) { cart = []; }
+
+      function getVariantObj(product, variantId) {
+        if (!product.variants || !product.variants.length) return null;
+        return product.variants.find((v) => v.id === variantId) || product.variants[0];
+      }
+
+      function getKeychainImageSrc(variantId, showAll = false) {
+        if (clauerLocalAvailable === false) {
+          return buildKeychainSvgDataUri(showAll ? 'all' : variantId);
+        }
+        return 'clauer.png';
+      }
 
       function formatPrice(val) {
         return val.toFixed(2).replace('.', ',') + ' €';
@@ -3335,25 +3676,79 @@
 
         countEl.textContent = `${list.length} ${t.productsWord}`;
 
-        gridEl.innerHTML = list.map((p) => `
+        gridEl.innerHTML = list.map((p) => {
+          const pName = p.nameI18n ? p.nameI18n[currentLang] : p.name;
+          const pDesc = p.descI18n ? p.descI18n[currentLang] : p.desc;
+          const hasVariants = Boolean(p.variants && p.variants.length);
+          const activeVarId = hasVariants ? (selectedCardVariants[p.id] || p.variants[0].id) : null;
+          const activeVar = hasVariants ? getVariantObj(p, activeVarId) : null;
+          const isPicked = hasVariants && Boolean(cardVariantPicked[p.id]);
+          const useLocalCrop = hasVariants && isPicked && clauerLocalAvailable === true;
+
+          const mediaClass = useLocalCrop
+            ? 'product-card__media product-card__media--crop'
+            : (p.fitContain ? 'product-card__media product-card__media--contain' : 'product-card__media');
+          const imgSrc = hasVariants ? getKeychainImageSrc(activeVarId, !isPicked) : p.img;
+          const imgStyle = useLocalCrop ? ` style="object-position: ${activeVar.cropX} center;"` : '';
+          const imgHandlers = hasVariants
+            ? ` onload="window.__handleKeychainImgLoad(this)" onerror="window.__handleKeychainImgError(this, '${isPicked ? activeVarId : 'all'}')"`
+            : '';
+
+          const colorPickerHtml = hasVariants ? `
+            <div class="color-picker">
+              <span class="color-picker__label">${t.chooseColor} <strong>${activeVar.label[currentLang]}</strong></span>
+              <div class="color-swatches" role="radiogroup" aria-label="${t.chooseColor} ${pName}">
+                ${p.variants.map((v) => `
+                  <button
+                    type="button"
+                    class="color-swatch"
+                    role="radio"
+                    aria-checked="${String(v.id === activeVarId)}"
+                    aria-label="${v.label[currentLang]}"
+                    title="${v.label[currentLang]}"
+                    data-card-color="${p.id}"
+                    data-variant-id="${v.id}"
+                    style="--swatch-bg:${v.disc};--swatch-fg:${v.giraffe};"
+                  ></button>
+                `).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
           <article class="product-card" data-product-card="${p.id}">
-            <figure class="product-card__media">
+            <figure class="${mediaClass}">
               <span class="product-badge">${p.badge}</span>
-              <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" />
-              <figcaption class="product-card__fallback" hidden>${p.name}</figcaption>
+              <img src="${imgSrc}" alt="${pName}${activeVar ? ' — ' + activeVar.label[currentLang] : ''}" loading="lazy"${imgStyle}${imgHandlers} />
             </figure>
             <div class="product-card__body">
-              <h3 class="product-card__title">${p.name}</h3>
+              <h3 class="product-card__title">${pName}</h3>
               <p class="product-card__price">${formatPrice(p.price)}</p>
-              <p class="product-card__desc">${p.desc}</p>
+              <p class="product-card__desc">${pDesc}</p>
+              ${colorPickerHtml}
               <div class="product-card__actions">
                 <button type="button" class="btn-add" data-add-id="${p.id}">${t.addToCart}</button>
                 <button type="button" class="btn-details" data-detail-id="${p.id}">${t.quickView}</button>
               </div>
             </div>
           </article>
-        `).join('');
+        `;
+        }).join('');
       }
+
+      window.__handleKeychainImgLoad = function (imgEl) {
+        if (imgEl && imgEl.getAttribute('src') === 'clauer.png') {
+          clauerLocalAvailable = true;
+        }
+      };
+
+      window.__handleKeychainImgError = function (imgEl, variantId) {
+        clauerLocalAvailable = false;
+        if (!imgEl || imgEl.dataset.svgFallbackApplied) return;
+        imgEl.dataset.svgFallbackApplied = '1';
+        imgEl.style.objectPosition = '';
+        imgEl.src = buildKeychainSvgDataUri(variantId || 'all');
+      };
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3375,24 +3770,99 @@
       const modalPrice = document.getElementById('modal-price');
       const modalDesc = document.getElementById('modal-desc');
       const modalQtyVal = document.getElementById('modal-qty-val');
+      const modalColorsWrap = document.getElementById('modal-colors');
+      const modalColorLabel = document.getElementById('modal-color-label');
+      const modalColorOptions = document.getElementById('modal-color-options');
       let modalProductId = null;
+      let modalVariantId = null;
       let modalQty = 1;
       let lastModalTrigger = null;
+
+      function syncModalVariantUI(product) {
+        if (!product || !product.variants || !product.variants.length) {
+          modalColorsWrap.hidden = true;
+          modalImg.classList.remove('modal-img--crop');
+          modalImg.style.objectPosition = '';
+          return;
+        }
+        const t = I18N[currentLang];
+        const activeVar = getVariantObj(product, modalVariantId);
+        modalVariantId = activeVar.id;
+        modalColorsWrap.hidden = false;
+        modalColorLabel.innerHTML = `${t.chooseColor} <strong>${activeVar.label[currentLang]}</strong>`;
+
+        modalImg.dataset.svgFallbackApplied = '';
+        modalImg.alt = `${product.nameI18n ? product.nameI18n[currentLang] : product.name} — ${activeVar.label[currentLang]}`;
+        if (clauerLocalAvailable === true) {
+          modalImg.classList.remove('modal-img--contain');
+          modalImg.classList.add('modal-img--crop');
+          modalImg.style.objectPosition = `${activeVar.cropX} center`;
+          modalImg.src = 'clauer.png';
+        } else if (clauerLocalAvailable === false) {
+          modalImg.classList.remove('modal-img--crop');
+          modalImg.classList.add('modal-img--contain');
+          modalImg.style.objectPosition = '';
+          modalImg.src = buildKeychainSvgDataUri(activeVar.id);
+        } else {
+          modalImg.classList.remove('modal-img--contain');
+          modalImg.classList.add('modal-img--crop');
+          modalImg.style.objectPosition = `${activeVar.cropX} center`;
+          modalImg.onerror = function () {
+            clauerLocalAvailable = false;
+            modalImg.classList.remove('modal-img--crop');
+            modalImg.classList.add('modal-img--contain');
+            modalImg.style.objectPosition = '';
+            modalImg.src = buildKeychainSvgDataUri(activeVar.id);
+          };
+          modalImg.src = 'clauer.png';
+        }
+
+        modalColorOptions.innerHTML = product.variants.map((v) => `
+          <button
+            type="button"
+            class="modal-color-btn"
+            role="radio"
+            aria-checked="${String(v.id === activeVar.id)}"
+            data-modal-variant="${v.id}"
+          >
+            <span class="modal-color-dot" style="--swatch-bg:${v.disc};--swatch-fg:${v.giraffe};" aria-hidden="true"></span>
+            <span>${v.label[currentLang]}</span>
+          </button>
+        `).join('');
+      }
 
       function openProductModal(id, trigger) {
         const p = PRODUCTS.find((x) => x.id === id);
         if (!p) return;
+        const pName = p.nameI18n ? p.nameI18n[currentLang] : p.name;
+        const pDesc = p.descI18n ? p.descI18n[currentLang] : p.desc;
         modalProductId = id;
+        modalVariantId = p.variants ? (selectedCardVariants[id] || p.variants[0].id) : null;
         modalQty = 1;
         lastModalTrigger = trigger;
-        modalTitle.textContent = p.name;
+        modalTitle.textContent = pName;
+        modalImg.onerror = null;
         modalImg.src = p.img;
-        modalImg.alt = p.name;
+        modalImg.alt = pName;
+        modalImg.classList.toggle('modal-img--contain', Boolean(p.fitContain));
         modalPrice.textContent = formatPrice(p.price);
-        modalDesc.textContent = p.desc;
+        modalDesc.textContent = pDesc;
         modalQtyVal.textContent = '1';
+        syncModalVariantUI(p);
         if (typeof productModal.showModal === 'function') productModal.showModal();
       }
+
+      modalColorOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-modal-variant]');
+        if (!btn || !modalProductId) return;
+        const p = PRODUCTS.find((x) => x.id === modalProductId);
+        if (!p) return;
+        modalVariantId = btn.dataset.modalVariant;
+        selectedCardVariants[modalProductId] = modalVariantId;
+        cardVariantPicked[modalProductId] = true;
+        syncModalVariantUI(p);
+        renderProducts();
+      });
 
       document.getElementById('modal-qty-minus').addEventListener('click', () => {
         if (modalQty > 1) { modalQty--; modalQtyVal.textContent = String(modalQty); }
@@ -3403,7 +3873,7 @@
       });
 
       document.getElementById('modal-add-btn').addEventListener('click', () => {
-        if (modalProductId) addToCart(modalProductId, modalQty);
+        if (modalProductId) addToCart(modalProductId, modalQty, modalVariantId);
         productModal.close();
         openDrawer(cartDrawer, openCartBtn);
       });
@@ -3414,9 +3884,20 @@
       });
 
       gridEl.addEventListener('click', (e) => {
+        const colorBtn = e.target.closest('[data-card-color]');
+        if (colorBtn) {
+          const prodId = colorBtn.dataset.cardColor;
+          selectedCardVariants[prodId] = colorBtn.dataset.variantId;
+          cardVariantPicked[prodId] = true;
+          renderProducts();
+          return;
+        }
         const addBtn = e.target.closest('[data-add-id]');
         const detBtn = e.target.closest('[data-detail-id]');
-        if (addBtn) addToCart(addBtn.dataset.addId, 1);
+        if (addBtn) {
+          const pid = addBtn.dataset.addId;
+          addToCart(pid, 1, selectedCardVariants[pid] || null);
+        }
         if (detBtn) openProductModal(detBtn.dataset.detailId, detBtn);
       });
 
@@ -3435,23 +3916,41 @@
         try { localStorage.setItem('nexe_unified_cart', JSON.stringify(cart)); } catch (e) {}
       }
 
-      function addToCart(id, qty = 1) {
+      function addToCart(id, qty = 1, variantId = null) {
         const prod = PRODUCTS.find((p) => p.id === id);
         if (!prod) return;
-        const existing = cart.find((item) => item.id === id);
-        if (existing) existing.qty += qty;
-        else cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.img, qty });
+        const variantObj = prod.variants ? getVariantObj(prod, variantId) : null;
+        const cartKey = variantObj ? `${prod.id}::${variantObj.id}` : prod.id;
+        const prodName = prod.nameI18n ? prod.nameI18n[currentLang] : prod.name;
+        const thumbSrc = variantObj
+          ? (clauerLocalAvailable === false ? buildKeychainSvgDataUri(variantObj.id) : 'clauer.png')
+          : prod.img;
+
+        const existing = cart.find((item) => (item.key || item.id) === cartKey);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({
+            key: cartKey,
+            id: prod.id,
+            variantId: variantObj ? variantObj.id : null,
+            name: prodName,
+            price: prod.price,
+            img: thumbSrc,
+            qty
+          });
+        }
         cartFeedback.hidden = true;
         saveCart();
         renderCart();
-        liveRegion.textContent = `${prod.name} (${qty}) afegit a la cistella.`;
+        liveRegion.textContent = `${prodName}${variantObj ? ' (' + variantObj.label[currentLang] + ')' : ''} (${qty}) afegit a la cistella.`;
       }
 
-      function updateCartQty(id, delta) {
-        const item = cart.find((i) => i.id === id);
+      function updateCartQty(cartKey, delta) {
+        const item = cart.find((i) => (i.key || i.id) === cartKey);
         if (!item) return;
         item.qty += delta;
-        if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+        if (item.qty <= 0) cart = cart.filter((i) => (i.key || i.id) !== cartKey);
         saveCart();
         renderCart();
       }
@@ -3478,23 +3977,40 @@
         }
 
         cartFoot.hidden = false;
-        cartBody.innerHTML = `<ul class="cart-list">${cart.map((item) => `
+        cartBody.innerHTML = `<ul class="cart-list">${cart.map((item) => {
+          const itemKey = item.key || item.id;
+          const prod = PRODUCTS.find((p) => p.id === item.id);
+          const displayName = prod && prod.nameI18n ? prod.nameI18n[currentLang] : item.name;
+          const variantObj = prod && prod.variants && item.variantId ? getVariantObj(prod, item.variantId) : null;
+          const imgSrc = variantObj
+            ? (clauerLocalAvailable === false ? buildKeychainSvgDataUri(variantObj.id) : 'clauer.png')
+            : item.img;
+          const imgStyle = variantObj && clauerLocalAvailable === true
+            ? ` style="object-fit:cover;object-position:${variantObj.cropX} center;"`
+            : '';
+          const onErr = variantObj
+            ? ` onerror="window.__handleKeychainImgError(this, '${variantObj.id}')"`
+            : '';
+
+          return `
           <li class="cart-item">
-            <img class="cart-item__img" src="${item.img}" alt="${item.name}" />
+            <img class="cart-item__img" src="${imgSrc}" alt="${displayName}"${imgStyle}${onErr} />
             <div>
-              <p class="cart-item__title">${item.name}</p>
+              <p class="cart-item__title">${displayName}</p>
+              ${variantObj ? `<span class="cart-item__variant"><span class="modal-color-dot" style="width:12px;height:12px;--swatch-bg:${variantObj.disc};--swatch-fg:${variantObj.giraffe};" aria-hidden="true"></span>${variantObj.label[currentLang]}</span>` : ''}
               <p class="cart-item__price">${formatPrice(item.price)}</p>
               <div class="cart-item__controls">
                 <div class="qty-group">
-                  <button type="button" class="qty-btn" data-qty-minus="${item.id}" aria-label="Redueix quantitat de ${item.name}">−</button>
+                  <button type="button" class="qty-btn" data-qty-minus="${itemKey}" aria-label="Redueix quantitat de ${displayName}">−</button>
                   <span class="qty-val">${item.qty}</span>
-                  <button type="button" class="qty-btn" data-qty-plus="${item.id}" aria-label="Augmenta quantitat de ${item.name}">+</button>
+                  <button type="button" class="qty-btn" data-qty-plus="${itemKey}" aria-label="Augmenta quantitat de ${displayName}">+</button>
                 </div>
-                <button type="button" class="cart-remove" data-remove-id="${item.id}">${t.remove}</button>
+                <button type="button" class="cart-remove" data-remove-id="${itemKey}">${t.remove}</button>
               </div>
             </div>
           </li>
-        `).join('')}</ul>`;
+        `;
+        }).join('')}</ul>`;
       }
 
       cartBody.addEventListener('click', (e) => {
@@ -3504,7 +4020,7 @@
         if (minus) updateCartQty(minus.dataset.qtyMinus, -1);
         if (plus) updateCartQty(plus.dataset.qtyPlus, 1);
         if (rem) {
-          cart = cart.filter((i) => i.id !== rem.dataset.removeId);
+          cart = cart.filter((i) => (i.key || i.id) !== rem.dataset.removeId);
           saveCart();
           renderCart();
         }
