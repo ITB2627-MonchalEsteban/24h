@@ -17,8 +17,8 @@
        1. VARIABLES CORPORATIVES I CONTRAST ACCESSIBLE (WCAG 2.1 AA)
        ========================================================================= */
     :root {
-      --nexe-orange: #ED6B06;        /* Taronja de marca per a títols grans i accents */
-      --nexe-orange-aa: #BF5200;     /* Taronja AA (> 5.1:1 amb text blanc o sobre blanc) */
+      --nexe-orange: #ED6B06;        /* Taronja de marca per a accents decoratius */
+      --nexe-orange-aa: #B54D00;     /* Taronja AA (>= 4.79:1 sobre tots els fons i 5.22:1 amb blanc) */
       --nexe-orange-hover: #9E4300;
       --nexe-blue: #00537F;
       --nexe-navy: #003452;
@@ -112,6 +112,11 @@
       border-radius: 4px;
     }
 
+    main:focus:not(:focus-visible),
+    h1:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     .hero-slider :focus-visible,
     .cta-strip :focus-visible,
     .site-footer :focus-visible,
@@ -170,7 +175,7 @@
       }
     }
 
-    .c-orange { color: var(--nexe-orange); }
+    .c-orange { color: var(--nexe-orange-aa); }
     .c-blue { color: var(--nexe-blue); }
 
     /* =========================================================================
@@ -386,7 +391,15 @@
         padding: 0.45rem 0.6rem;
       }
       .btn-gifts__label {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
     }
 
@@ -1216,9 +1229,14 @@
 
     @media (min-width: 900px) {
       .services-heading-slot {
-        order: 0;
+        order: 2;
         grid-column: auto;
       }
+      .services-grid > .service-card:nth-of-type(1) { order: 1; }
+      .services-grid > .service-card:nth-of-type(2) { order: 3; }
+      .services-grid > .service-card:nth-of-type(3) { order: 4; }
+      .services-grid > .service-card:nth-of-type(4) { order: 5; }
+      .services-grid > .service-card:nth-of-type(5) { order: 6; }
     }
 
     .section-hand-title {
@@ -1802,10 +1820,15 @@
       background: var(--bg-white);
     }
 
+    .search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
     .search-input:focus {
       border-color: var(--nexe-blue);
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(0, 83, 127, 0.15);
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 1px;
     }
 
     .search-results {
@@ -2896,10 +2919,14 @@
       gap: 1rem;
     }
 
-    .cookie-option h3 {
+    .cookie-option h3,
+    .cookie-option__title {
+      display: block;
       font-size: 0.95rem;
+      font-weight: 700;
       color: var(--nexe-navy);
       margin-bottom: 0.25rem;
+      cursor: pointer;
     }
 
     .cookie-option p {
@@ -2954,10 +2981,11 @@
   <header class="site-header">
     <div class="container main-bar">
       <!-- Logotip oficial de la girafa: sempre torna a #inici -->
-      <a href="#inici" class="brand" data-nav-view="home" aria-label="Nexe Fundació — Inici">
+      <a href="#inici" class="brand" data-nav-view="home">
         <img
           src="logo_color_def.png"
-          alt="Nexe Fundació — Compromesos amb la infància amb pluridiscapacitat"
+          alt="Nexe Fundació — Inici"
+          data-i18n-alt="brandAlt"
           class="brand__img"
           width="86"
           height="86"
@@ -2966,7 +2994,7 @@
       </a>
 
       <!-- Navegació oficial d'escriptori (>= 1220px) -->
-      <nav class="main-nav" aria-label="Navegació principal">
+      <nav class="main-nav" aria-label="Navegació principal" data-i18n-aria="navMainAria">
         <ul class="main-nav__list">
           <li class="main-nav__item">
             <a href="https://nexefundacio.org/la-pluridiscapacitat/" class="main-nav__link" data-i18n="navPluri">Què és la pluridiscapacitat</a>
@@ -3022,20 +3050,20 @@
 
       <!-- Accions dreta: Cerca + Regals solidaris + DONA + Cistella + Idiomes (CA / ES / EN) + Hamburguesa -->
       <div class="header-actions">
-        <button type="button" id="open-search" class="btn-search" aria-haspopup="dialog" aria-controls="search-modal" aria-label="Cercar al web (tecla /)" title="Cercar al web (/)">
+        <button type="button" id="open-search" class="btn-search" aria-haspopup="dialog" aria-controls="search-modal" aria-label="Cercar al web (Ctrl+K)" data-i18n-aria="searchBtnAria" title="Cercar al web (Ctrl+K)" data-i18n-title="searchBtnAria">
           <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
           </svg>
         </button>
 
-        <a href="#regals-solidaris" class="btn-gifts" data-nav-view="shop" aria-label="Regals solidaris">
+        <a href="#regals-solidaris" id="header-gifts-link" class="btn-gifts" data-nav-view="shop">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
           </svg>
           <span class="btn-gifts__label" data-i18n="shopName">Regals solidaris</span>
         </a>
 
-        <a href="https://nexefundacio.org/amics-de-nexe/" target="_blank" rel="noopener noreferrer" class="btn-dona" data-i18n="btnDona">DONA</a>
+        <a href="https://nexefundacio.org/amics-de-nexe/" target="_blank" rel="noopener noreferrer" class="btn-dona"><span data-i18n="btnDona">DONA</span><span class="sr-only" data-i18n="newTab"> (obre en una pestanya nova)</span></a>
 
         <button type="button" id="open-cart" class="btn-cart" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-drawer" aria-label="Cistella: 0 productes, 0,00 €">
           <span id="header-cart-amount" class="btn-cart__amount">0,00 €</span>
@@ -3046,18 +3074,18 @@
         </button>
 
         <div id="lang-dropdown" class="lang-dropdown">
-          <button type="button" id="lang-toggle" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Canvia d'idioma">
+          <button type="button" id="lang-toggle" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Canvia d'idioma" data-i18n-aria="langBtnAria">
             <span id="lang-current-code">CA</span>
             <svg class="lang-btn__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </button>
-          <ul id="lang-menu" class="lang-menu" aria-label="Selecciona l'idioma">
+          <ul id="lang-menu" class="lang-menu" aria-label="Selecciona l'idioma" data-i18n-aria="langMenuAria">
             <li><button type="button" data-set-lang="ca" aria-current="true">CA — Català</button></li>
             <li><button type="button" data-set-lang="es" aria-current="false">ES — Español</button></li>
             <li><button type="button" data-set-lang="en" aria-current="false">EN — English</button></li>
           </ul>
         </div>
 
-        <button type="button" id="open-menu" class="btn-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Obre el menú de navegació">
+        <button type="button" id="open-menu" class="btn-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Obre el menú de navegació" data-i18n-aria="openMenuAria">
           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
           </svg>
@@ -3070,14 +3098,14 @@
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
   <!-- Drawer 1: Menú mòbil -->
-  <aside id="mobile-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="mob-drawer-title" aria-hidden="true">
+  <div id="mobile-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="mob-drawer-title" aria-hidden="true" inert>
     <div class="drawer__head">
-      <h2 id="mob-drawer-title" class="drawer__title">Menú</h2>
-      <button type="button" class="drawer__close" data-close-drawer aria-label="Tanca el menú">
+      <h2 id="mob-drawer-title" class="drawer__title" data-i18n="menuTitle">Menú</h2>
+      <button type="button" class="drawer__close" data-close-drawer aria-label="Tanca el menú" data-i18n-aria="closeMenuAria">
         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
-    <nav class="drawer__body" aria-label="Navegació mòbil">
+    <nav class="drawer__body" aria-label="Navegació mòbil" data-i18n-aria="navMobileAria">
       <ul class="mob-menu">
         <li><a href="#inici" class="mob-menu__link" data-nav-view="home" data-i18n="home">Inici</a></li>
         <li><a href="#regals-solidaris" class="mob-menu__link mob-menu__link--highlight" data-nav-view="shop" data-i18n="shopName">Regals solidaris</a></li>
@@ -3127,7 +3155,7 @@
       </ul>
 
       <div class="mob-utils">
-        <div class="mob-utils__langs" aria-label="Idiomes">
+        <div class="mob-utils__langs" role="group" aria-label="Idiomes" data-i18n-aria="langsGroupAria">
           <button type="button" data-set-lang="ca" aria-current="true">CA</button>
           <button type="button" data-set-lang="es" aria-current="false">ES</button>
           <button type="button" data-set-lang="en" aria-current="false">EN</button>
@@ -3138,19 +3166,18 @@
         </address>
       </div>
     </nav>
-  </aside>
+  </div>
 
   <!-- Drawer 2: Cistella compartida i persistent -->
-  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+  <div id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" inert>
     <div class="drawer__head">
       <h2 id="cart-drawer-title" class="drawer__title" data-i18n="cartTitle">Cistella</h2>
-      <button type="button" class="drawer__close" data-close-drawer aria-label="Tanca la cistella">
+      <button type="button" class="drawer__close" data-close-drawer aria-label="Tanca la cistella" data-i18n-aria="closeCartAria">
         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     <div id="cart-body" class="drawer__body"></div>
     <div id="cart-foot" class="drawer__foot" hidden>
-      <div id="cart-feedback" class="cart-feedback" hidden role="status"></div>
       <div class="cart-subtotal">
         <span data-i18n="subtotal">Subtotal</span>
         <span id="cart-subtotal-val">0,00 €</span>
@@ -3158,12 +3185,12 @@
       <button type="button" id="cart-checkout" class="btn-dona" style="width:100%;" data-i18n="checkout">Finalitzar comanda solidària</button>
       <button type="button" id="cart-clear" class="btn-outline-danger" data-i18n="clearCart">Buidar cistella</button>
     </div>
-  </aside>
+  </div>
 
   <!-- ======================================================================= -->
   <!-- CONTINGUT PRINCIPAL (SPA DE DUES VISTES: #inici I #regals-solidaris)    -->
   <!-- ======================================================================= -->
-  <main id="content">
+  <main id="content" tabindex="-1">
 
     <!-- ===================================================================== -->
     <!-- VISTA 1: PÀGINA PRINCIPAL (#view-home)                                -->
@@ -3171,7 +3198,7 @@
     <div id="view-home" class="spa-view">
 
       <!-- 1a. Carrusel Hero a pantalla completa (6 diapositives oficials) -->
-      <section id="hero-slider" class="hero-slider" role="region" aria-roledescription="carrusel" aria-label="Diapositives destacades">
+      <section id="hero-slider" class="hero-slider" aria-roledescription="carrusel" aria-label="Diapositives destacades" data-i18n-aria="heroCarouselAria">
         <div id="hero-live" class="sr-only" aria-live="polite" aria-atomic="true">Diapositiva 1 de 6</div>
 
         <div class="wave-edge hero-slider__wave-top" aria-hidden="true">
@@ -3180,66 +3207,66 @@
 
         <div class="hero-slides">
           <!-- Slide 1 -->
-          <article class="hero-slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/Portada-Calendari-Solidari-2027-Nexe-Fundacio.png');">
+          <div class="hero-slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/Portada-Calendari-Solidari-2027-Nexe-Fundacio.png');">
             <div class="hero-slide__content">
               <p class="hero-slide__desc" data-i18n="slide1Desc">365 dies transformant vides - Dona suport a la infància amb pluridiscapacitat</p>
               <a href="#regals-solidaris" class="hero-slide__btn" data-nav-view="shop" data-focus-product="calendari-2027" data-i18n="slide1Btn">ADQUIRIR AQUÍ</a>
             </div>
-          </article>
+          </div>
 
           <!-- Slide 2 -->
-          <article class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/portadaadvend_hor650.png');">
+          <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6" aria-hidden="true" inert style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/portadaadvend_hor650.png');">
             <div class="hero-slide__content">
               <p class="hero-slide__desc" data-i18n="slide2Desc">Un Nadal ple de recursos i petites sorpreses per avançar cap a un món més inclusiu.</p>
               <a href="#regals-solidaris" class="hero-slide__btn" data-nav-view="shop" data-focus-product="amic-invisible" data-i18n="slide2Btn">DESCOBREIX-LO</a>
             </div>
-          </article>
+          </div>
 
           <!-- Slide 3 -->
-          <article class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/IMG_5208.jpg');">
+          <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6" aria-hidden="true" inert style="background-image: url('https://nexefundacio.org/wp-content/uploads/2026/11/IMG_5208.jpg');">
             <div class="hero-slide__content">
-              <h2 class="hero-slide__heading" data-i18n="slide3Title">Memòria Anual 2025</h2>
+              <p class="hero-slide__heading" data-i18n="slide3Title">Memòria Anual 2025</p>
               <p class="hero-slide__desc" data-i18n="slide3Desc">Més impacte, més futur</p>
-              <a href="https://nexefundacio.org/wp-content/uploads/2026/07/CAT_MEMORIA_Nexe-Fundacio_2025-1.pdf" target="_blank" rel="noopener noreferrer" class="hero-slide__btn" data-i18n="slideClick">Clic aquí</a>
+              <a href="https://nexefundacio.org/wp-content/uploads/2026/07/CAT_MEMORIA_Nexe-Fundacio_2025-1.pdf" target="_blank" rel="noopener noreferrer" class="hero-slide__btn"><span data-i18n="slideClick">Clic aquí</span><span class="sr-only" data-i18n="slide3Sr"> — Memòria Anual 2025 (PDF, obre en una pestanya nova)</span></a>
             </div>
-          </article>
+          </div>
 
           <!-- Slide 4 -->
-          <article class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/sensibilitzacio.jpg');">
+          <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6" aria-hidden="true" inert style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/sensibilitzacio.jpg');">
             <div class="hero-slide__content">
-              <h2 class="hero-slide__heading" data-i18n="slide4Title">Col·labora amb Nexe</h2>
+              <p class="hero-slide__heading" data-i18n="slide4Title">Col·labora amb Nexe</p>
               <a href="https://nexefundacio.org/collabora-3/" class="hero-slide__btn" data-i18n="slide4Btn">COL·LABORA</a>
             </div>
-          </article>
+          </div>
 
           <!-- Slide 5 -->
-          <article class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/Families.jpg');">
+          <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6" aria-hidden="true" inert style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/Families.jpg');">
             <div class="hero-slide__content">
-              <h2 class="hero-slide__heading" data-i18n="slide5Title">Gina, el documental de Nexe Fundació</h2>
+              <p class="hero-slide__heading" data-i18n="slide5Title">Gina, el documental de Nexe Fundació</p>
               <p class="hero-slide__desc" data-i18n="slide5Desc">Descobreix el curt documental de Nexe que visibilitza la realitat dels infants amb pluridiscapacitat i les seves famílies.</p>
-              <a href="https://nexefundacio.org/estrenem-en-digital-gina-el-curt-documental-que-visibilitza-la-realitat-dels-infants-amb-pluridiscapacitat-i-les-seves-families/" class="hero-slide__btn" data-i18n="slideClick">Clic aquí</a>
+              <a href="https://nexefundacio.org/estrenem-en-digital-gina-el-curt-documental-que-visibilitza-la-realitat-dels-infants-amb-pluridiscapacitat-i-les-seves-families/" class="hero-slide__btn"><span data-i18n="slideClick">Clic aquí</span><span class="sr-only" data-i18n="slide5Sr"> — Gina, el documental de Nexe Fundació</span></a>
             </div>
-          </article>
+          </div>
 
           <!-- Slide 6 -->
-          <article class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6" style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/lleure-nexe-fundacio.jpg');">
+          <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6" aria-hidden="true" inert style="background-image: url('https://nexefundacio.org/wp-content/uploads/2021/10/lleure-nexe-fundacio.jpg');">
             <div class="hero-slide__content">
-              <h2 class="hero-slide__heading" data-i18n="slide6Title">45 anys junts</h2>
+              <p class="hero-slide__heading" data-i18n="slide6Title">45 anys junts</p>
               <p class="hero-slide__desc" data-i18n="slide6Desc">Obrint camí i acompanyant als infants amb pluridiscapacitat i les seves famílies.</p>
               <a href="#serveis" class="hero-slide__btn" data-i18n="slide6Btn">Els nostres serveis</a>
             </div>
-          </article>
+          </div>
         </div>
 
-        <button type="button" id="hero-prev" class="hero-arrow hero-arrow--prev" aria-label="Diapositiva anterior">
+        <button type="button" id="hero-prev" class="hero-arrow hero-arrow--prev" aria-label="Diapositiva anterior" data-i18n-aria="heroPrevAria">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
         </button>
-        <button type="button" id="hero-next" class="hero-arrow hero-arrow--next" aria-label="Diapositiva següent">
+        <button type="button" id="hero-next" class="hero-arrow hero-arrow--next" aria-label="Diapositiva següent" data-i18n-aria="heroNextAria">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </button>
 
         <div class="hero-controls">
-          <div class="hero-dots" aria-label="Selecció de diapositiva">
+          <div class="hero-dots" role="group" aria-label="Selecció de diapositiva" data-i18n-aria="heroDotsAria">
             <button type="button" class="hero-dot" data-hero-to="0" aria-label="Anar a la diapositiva 1" aria-current="true"></button>
             <button type="button" class="hero-dot" data-hero-to="1" aria-label="Anar a la diapositiva 2" aria-current="false"></button>
             <button type="button" class="hero-dot" data-hero-to="2" aria-label="Anar a la diapositiva 3" aria-current="false"></button>
@@ -3261,7 +3288,7 @@
       <!-- 1b. Presentació "nexe FUNDACIÓ" amb zigzag superior -->
       <section class="intro-section" aria-labelledby="nexe-heading">
         <div class="container">
-          <h1 id="nexe-heading" class="intro-title">
+          <h1 id="nexe-heading" class="intro-title" tabindex="-1">
             <span class="c-orange">nexe</span> <span class="c-blue">FUNDACIÓ</span>
           </h1>
           <div class="title-divider" aria-hidden="true"></div>
@@ -3275,16 +3302,17 @@
           <div class="intro-box">
             <div class="intro-grid">
               <div class="intro-copy">
-                <p data-i18n="introP1"><b>Nexe Fundació</b> som una entitat que treballem des de fa 45 anys amb la voluntat de millorar la qualitat de vida dels infants amb pluridiscapacitat i les seves famílies i defensar els seus drets.</p>
+                <p data-i18n-html="introP1"><b>Nexe Fundació</b> som una entitat que treballem des de fa 45 anys amb la voluntat de millorar la qualitat de vida dels infants amb pluridiscapacitat i les seves famílies i defensar els seus drets.</p>
                 <p data-i18n="introP2">Al llarg de la nostra trajectòria, hem creat una xarxa de serveis innovadors i pioners – reconeguts en l’àmbit estatal i europeu – per donar resposta a les necessitats dels infants i les seves famílies, afavorint la seva autonomia i socialització.</p>
                 <p data-i18n="introP3">Així mateix, compartim la nostra expertesa formant altres professionals, desenvolupant projectes de recerca i sensibilitzant la societat.</p>
               </div>
 
               <div class="intro-logo-wrap">
-                <a href="https://nexefundacio.org/enguany-celebrem-el-40-aniversari-de-nexe-fundacio/" aria-label="Nexe Fundació — 45 anys">
+                <a href="https://nexefundacio.org/enguany-celebrem-el-40-aniversari-de-nexe-fundacio/" aria-label="Nexe Fundació — 45 anys" data-i18n-aria="anniversaryAria">
                   <img
                     src="logo_color_def.png"
                     alt="Logotip vertical de Nexe Fundació"
+                    data-i18n-alt="verticalLogoAlt"
                     width="280"
                     height="280"
                     loading="lazy"
@@ -3297,21 +3325,10 @@
         </div>
       </section>
 
-      <!-- 1c. Serveis FUNDACIÓ (3x2 amb títol central en escriptori) -->
+      <!-- 1c. Serveis FUNDACIÓ (3x2 amb títol central en escriptori; h2 abans que h3 al DOM) -->
       <section id="serveis" class="services-section" aria-labelledby="serveis-heading">
         <div class="container">
           <div class="services-grid">
-            <article class="service-card">
-              <figure class="service-card__media">
-                <a href="https://nexefundacio.org/serveis/suport-a-infants/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/laia-cae.jpg" alt="Atenció a l'infant" loading="lazy" />
-                </a>
-              </figure>
-              <h3 class="service-card__title">
-                <a href="https://nexefundacio.org/serveis/suport-a-infants/" data-i18n="srvInfant">Atenció a l'infant</a>
-              </h3>
-            </article>
-
             <div class="services-heading-slot">
               <h2 id="serveis-heading" class="section-hand-title">
                 <span class="c-orange" data-i18n="srvTitle1">Serveis</span> <span class="c-blue" data-i18n="srvTitle2">FUNDACIÓ</span>
@@ -3321,8 +3338,19 @@
 
             <article class="service-card">
               <figure class="service-card__media">
-                <a href="https://nexefundacio.org/serveis/suport-a-families/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/Families.jpg" alt="Àrea de Famílies" loading="lazy" />
+                <a href="https://nexefundacio.org/serveis/suport-a-infants/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/laia-cae.jpg" alt="" loading="lazy" />
+                </a>
+              </figure>
+              <h3 class="service-card__title">
+                <a href="https://nexefundacio.org/serveis/suport-a-infants/" data-i18n="srvInfant">Atenció a l'infant</a>
+              </h3>
+            </article>
+
+            <article class="service-card">
+              <figure class="service-card__media">
+                <a href="https://nexefundacio.org/serveis/suport-a-families/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/Families.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <h3 class="service-card__title">
@@ -3332,8 +3360,8 @@
 
             <article class="service-card">
               <figure class="service-card__media">
-                <a href="https://nexefundacio.org/serveis/formacio/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/formacio-NEXE.jpg" alt="Formació i Recerca" loading="lazy" />
+                <a href="https://nexefundacio.org/serveis/formacio/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/formacio-NEXE.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <h3 class="service-card__title">
@@ -3343,8 +3371,8 @@
 
             <article class="service-card">
               <figure class="service-card__media">
-                <a href="https://nexefundacio.org/serveis/respir-i-lleure/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/lleure-nexe-fundacio.jpg" alt="Respir i Lleure" loading="lazy" />
+                <a href="https://nexefundacio.org/serveis/respir-i-lleure/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/lleure-nexe-fundacio.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <h3 class="service-card__title">
@@ -3354,8 +3382,8 @@
 
             <article class="service-card">
               <figure class="service-card__media">
-                <a href="https://nexefundacio.org/serveis/sensibilitzacio/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/sensibilitzacio.jpg" alt="Sensibilització" loading="lazy" />
+                <a href="https://nexefundacio.org/serveis/sensibilitzacio/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2021/10/sensibilitzacio.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <h3 class="service-card__title">
@@ -3378,11 +3406,11 @@
             <span class="c-orange" data-i18n="newsTitle1">Actualitat</span> <span class="c-blue">Nexe</span>
           </h2>
 
-          <div class="news-grid">
+          <div id="news-grid" class="news-grid">
             <article class="news-card">
               <figure class="news-card__media">
-                <a href="https://nexefundacio.org/%f0%9f%8e%81-aquest-nadal-nosaltres-serem-el-vostre-amic-invisible/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/portadaadvend_hor650.png" alt="Aquest Nadal, nosaltres serem el vostre Amic Invisible" loading="lazy" />
+                <a href="https://nexefundacio.org/%f0%9f%8e%81-aquest-nadal-nosaltres-serem-el-vostre-amic-invisible/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/portadaadvend_hor650.png" alt="" loading="lazy" />
                 </a>
               </figure>
               <div class="news-card__body">
@@ -3391,14 +3419,14 @@
                 </h3>
                 <time class="news-card__date" datetime="2026-11-30">30/11/2026</time>
                 <p class="news-card__excerpt">Són molts els amics invisibles que, amb el seu suport, compromís i generositat, feu possible la nostra tasca a Nexe Fundació...</p>
-                <a href="https://nexefundacio.org/%f0%9f%8e%81-aquest-nadal-nosaltres-serem-el-vostre-amic-invisible/" class="news-card__more">+ info »</a>
+                <a href="https://nexefundacio.org/%f0%9f%8e%81-aquest-nadal-nosaltres-serem-el-vostre-amic-invisible/" class="news-card__more">+ info <span class="sr-only">sobre Aquest Nadal, nosaltres serem el vostre Amic Invisible!</span>»</a>
               </div>
             </article>
 
             <article class="news-card">
               <figure class="news-card__media">
-                <a href="https://nexefundacio.org/fem-accessibles-les-capacitats-nexe-fundacio-lidera-una-nova-jornada-dinnovacio-i-pluridiscapacitat/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/IMG_5208.jpg" alt="VI Jornada Tècnica de Nexe Fundació" loading="lazy" />
+                <a href="https://nexefundacio.org/fem-accessibles-les-capacitats-nexe-fundacio-lidera-una-nova-jornada-dinnovacio-i-pluridiscapacitat/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/IMG_5208.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <div class="news-card__body">
@@ -3407,14 +3435,14 @@
                 </h3>
                 <time class="news-card__date" datetime="2026-11-26">26/11/2026</time>
                 <p class="news-card__excerpt">La VI Jornada Tècnica de Nexe Fundació reuneix professionals de diferents disciplines per compartir coneixement i solucions innovadores...</p>
-                <a href="https://nexefundacio.org/fem-accessibles-les-capacitats-nexe-fundacio-lidera-una-nova-jornada-dinnovacio-i-pluridiscapacitat/" class="news-card__more">+ info »</a>
+                <a href="https://nexefundacio.org/fem-accessibles-les-capacitats-nexe-fundacio-lidera-una-nova-jornada-dinnovacio-i-pluridiscapacitat/" class="news-card__more">+ info <span class="sr-only">sobre Fem accessibles les capacitats: VI Jornada Tècnica de Nexe Fundació</span>»</a>
               </div>
             </article>
 
             <article class="news-card">
               <figure class="news-card__media">
-                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat-2/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/Portada-Calendari-Solidari-2027-Nexe-Fundacio.png" alt="Calendari Solidari 2027 de Nexe" loading="lazy" />
+                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat-2/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/Portada-Calendari-Solidari-2027-Nexe-Fundacio.png" alt="" loading="lazy" />
                 </a>
               </figure>
               <div class="news-card__body">
@@ -3423,14 +3451,14 @@
                 </h3>
                 <time class="news-card__date" datetime="2026-11-23">23/11/2026</time>
                 <p class="news-card__excerpt">Arriba el Calendari Solidari Nexe 2027: 365 dies transformant vides i 12 mesos per compartir mirades, somriures i solidaritat...</p>
-                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat-2/" class="news-card__more">+ info »</a>
+                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat-2/" class="news-card__more">+ info <span class="sr-only">sobre el Calendari Solidari 2027 de Nexe</span>»</a>
               </div>
             </article>
 
             <article class="news-card">
               <figure class="news-card__media">
-                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat/" tabindex="-1">
-                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/PARLAMENT2.jpg" alt="Visita del president del Parlament de Catalunya, Josep Rull" loading="lazy" />
+                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat/" tabindex="-1" aria-hidden="true">
+                  <img src="https://nexefundacio.org/wp-content/uploads/2026/11/PARLAMENT2.jpg" alt="" loading="lazy" />
                 </a>
               </figure>
               <div class="news-card__body">
@@ -3439,7 +3467,7 @@
                 </h3>
                 <time class="news-card__date" datetime="2026-11-12">12/11/2026</time>
                 <p class="news-card__excerpt">La visita institucional ha permès compartir el model d’atenció integral de Nexe Fundació i abordar els principals reptes...</p>
-                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat/" class="news-card__more">+ info »</a>
+                <a href="https://nexefundacio.org/el-president-del-parlament-de-catalunya-josep-rull-visita-nexe-fundacio-per-coneixer-la-realitat-dels-infants-amb-pluridiscapacitat/" class="news-card__more">+ info <span class="sr-only">sobre la visita de Josep Rull a Nexe Fundació</span>»</a>
               </div>
             </article>
           </div>
@@ -3458,12 +3486,12 @@
             <span class="c-orange" data-i18n="partTitle1">Institucions i Empreses</span> <span class="c-blue" data-i18n="partTitle2">Compromeses</span>
           </h2>
 
-          <ul class="partners-grid" aria-label="Logotips d'institucions i empreses compromeses">
+          <ul class="partners-grid" aria-label="Logotips d'institucions i empreses compromeses" data-i18n-aria="partnersAria">
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2026/02/AJBCN_Sign_Com_Vermell_Blanc-scaled.jpg" alt="Ajuntament de Barcelona" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Ajuntament de Barcelona</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2023/04/Generalitat-de-Catalunya-e1681295111922.jpg" alt="Generalitat de Catalunya" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Generalitat de Catalunya</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/07/Logo-Drets-Socials-2-1.jpg" alt="Departament de Drets Socials" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Drets Socials</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/07/diputacio-barcelona-2.jpg" alt="Diputació de Barcelona" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Diputació de Barcelona</span></li>
-            <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2023/04/Financat-per-la-Unio-Europea-2-1-e1681295220688.png" alt="Finançat per la Unió Europea" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Unió Europea</span></li>
+            <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2023/04/Financat-per-la-Unio-Europea-2-1-e1681295220688.png" alt="Finançat per la Unió Europea" data-i18n-alt="euAlt" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Unió Europea</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/07/Logo-LaCaixa-2.jpg" alt="Fundació la Caixa" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Fundació "la Caixa"</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2024/07/Fundacion-ONCE.png" alt="Fundación ONCE" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Fundación ONCE</span></li>
             <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/07/Logo-Allianz-2.jpg" alt="Allianz" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Allianz</span></li>
@@ -3477,7 +3505,7 @@
             <h2 class="section-hand-title">
               <span class="c-orange" data-i18n="netTitle1">Formem</span> <span class="c-blue" data-i18n="netTitle2">PART</span>
             </h2>
-            <ul class="networks-grid" aria-label="Entitats i federacions">
+            <ul class="networks-grid" aria-label="Entitats i federacions" data-i18n-aria="networksAria">
               <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/05/fepccat-150x150.jpg" alt="FEPCCAT" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>FEPCCAT</span></li>
               <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/05/apWpWsh4_400x400-150x150.jpg" alt="Taula del Tercer Sector" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Taula Tercer Sector</span></li>
               <li class="partner-item"><img src="https://nexefundacio.org/wp-content/uploads/2021/05/dincat-150x150.png" alt="Dincat" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" /><span class="partner-item__fallback" hidden>Dincat</span></li>
@@ -3499,7 +3527,7 @@
 
       <!-- Wave-brush: CTA Taronja -> Footer Blau Marí -->
       <div class="wave-edge wave-edge--top" style="background-color: var(--nexe-navy);" aria-hidden="true">
-        <svg viewBox="0 0 283.5 27.8" preserveAspectRatio="none"><use href="#wave-brush-shape" fill="#BF5200" /></svg>
+        <svg viewBox="0 0 283.5 27.8" preserveAspectRatio="none"><use href="#wave-brush-shape" fill="#B54D00" /></svg>
       </div>
     </div>
 
@@ -3511,7 +3539,7 @@
       <!-- 2a & 2b. Migas de pan + Cabecera cálida de botiga -->
       <section class="shop-hero" aria-labelledby="shop-heading">
         <div class="container">
-          <nav class="breadcrumb" aria-label="Fil d'Ariadna">
+          <nav class="breadcrumb" aria-label="Fil d'Ariadna" data-i18n-aria="breadcrumbAria">
             <ol class="breadcrumb__list">
               <li><a href="#inici" data-nav-view="home" data-i18n="home">Inici</a></li>
               <li aria-hidden="true">/</li>
@@ -3520,7 +3548,7 @@
           </nav>
 
           <div class="shop-hero__inner">
-            <h1 id="shop-heading" class="shop-hero__title">
+            <h1 id="shop-heading" class="shop-hero__title" tabindex="-1">
               <span class="c-orange" data-i18n="shopWord1">Regals</span> <span class="c-blue" data-i18n="shopWord2">Solidaris</span>
             </h1>
             <p class="shop-hero__desc" data-i18n="shopDesc">
@@ -3545,7 +3573,7 @@
           <h2 id="catalog-heading" class="sr-only" data-i18n="shopName">Catàleg de Regals Solidaris</h2>
 
           <div class="toolbar">
-            <div class="filter-group" role="group" aria-label="Filtrar per categoria">
+            <div class="filter-group" role="group" aria-label="Filtrar per categoria" data-i18n-aria="filterGroupAria">
               <button type="button" class="filter-btn" data-cat="all" aria-pressed="true" data-i18n="catAll">Tots</button>
               <button type="button" class="filter-btn" data-cat="nadal" aria-pressed="false" data-i18n="catNadal">Nadal i Calendaris</button>
               <button type="button" class="filter-btn" data-cat="accessoris" aria-pressed="false" data-i18n="catAcc">Accessoris</button>
@@ -3631,9 +3659,10 @@
   <!-- ======================================================================= -->
   <footer class="site-footer">
     <div class="container">
+      <h2 class="sr-only" data-i18n="footerHeading">Informació i enllaços de Nexe Fundació</h2>
       <div class="footer-grid">
         <div>
-          <p class="footer-bio" data-i18n="footerBio">
+          <p class="footer-bio" data-i18n-html="footerBio">
             <strong>Nexe Fundació</strong> és una entitat privada especialitzada en l’atenció a infants amb pluridiscapacitat i a les seves famílies, s’ofereixen recursos globals i individualitzats a les necessitats educatives, sanitàries i psicosocials de l’infant, des del naixement i suport a la família. Nexe es va constituir com a Fundació l’any 1991, en el marc d’<strong>un dels primers centres d’atenció precoç de Catalunya el 1981.</strong>
           </p>
           <address class="footer-contact">
@@ -3645,7 +3674,7 @@
           </div>
         </div>
 
-        <nav aria-label="Sobre Nexe">
+        <nav aria-label="Sobre Nexe" data-i18n-aria="footerCol1">
           <h3 class="footer-col__title" data-i18n="footerCol1">Sobre Nexe</h3>
           <ul class="footer-links">
             <li><a href="https://nexefundacio.org/la-pluridiscapacitat/" data-i18n="navPluriShort">La pluridiscapacitat</a></li>
@@ -3657,7 +3686,7 @@
           </ul>
         </nav>
 
-        <nav aria-label="Serveis">
+        <nav aria-label="Serveis" data-i18n-aria="navServeis">
           <h3 class="footer-col__title" data-i18n="navServeis">Serveis</h3>
           <ul class="footer-links">
             <li><a href="https://nexefundacio.org/serveis/suport-a-infants/" data-i18n="srvInfant">Atenció a l'infant</a></li>
@@ -3669,7 +3698,7 @@
           </ul>
         </nav>
 
-        <nav aria-label="Centres">
+        <nav aria-label="Centres" data-i18n-aria="navCentres">
           <h3 class="footer-col__title" data-i18n="navCentres">Centres</h3>
           <ul class="footer-links">
             <li><a href="https://nexefundacio.org/centres/centre-datencio-especialitzada/" data-i18n="ctrCAE">Centre d’atenció especialitzada</a></li>
@@ -3689,20 +3718,20 @@
           <a href="https://nexefundacio.org/politica-de-cookies/" data-i18n="cookies">Política de cookies</a>
           <a href="https://nexefundacio.org/canal-etic/" data-i18n="ethics">Canal ètic</a>
         </div>
-        <div class="social-icons" aria-label="Xarxes socials">
-          <a href="https://www.facebook.com/NexeFundacioPrivada" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <div class="social-icons" role="group" aria-label="Xarxes socials" data-i18n-aria="socialAria">
+          <a href="https://www.facebook.com/NexeFundacioPrivada" target="_blank" rel="noopener noreferrer" aria-label="Facebook (obre en una pestanya nova)" data-i18n-aria="socialFbAria">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5z"/></svg>
           </a>
-          <a href="https://twitter.com/nexefundacio" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <a href="https://twitter.com/nexefundacio" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (obre en una pestanya nova)" data-i18n-aria="socialXAria">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="https://www.instagram.com/nexefundacio/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <a href="https://www.instagram.com/nexefundacio/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram (obre en una pestanya nova)" data-i18n-aria="socialIgAria">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
-          <a href="https://www.youtube.com/user/MoutePelsQuiets" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <a href="https://www.youtube.com/user/MoutePelsQuiets" target="_blank" rel="noopener noreferrer" aria-label="YouTube (obre en una pestanya nova)" data-i18n-aria="socialYtAria">
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/company/nexe-fundacio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/company/nexe-fundacio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (obre en una pestanya nova)" data-i18n-aria="socialLiAria">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           </a>
         </div>
@@ -3714,12 +3743,12 @@
   <dialog id="product-modal" class="nexe-modal" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 id="modal-title" class="drawer__title">Detall del producte</h2>
-      <button type="button" id="close-product-modal" class="drawer__close" aria-label="Tanca la vista ràpida">
+      <button type="button" id="close-product-modal" class="drawer__close" aria-label="Tanca la vista ràpida" data-i18n-aria="closeQuickViewAria">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-body-product">
-      <img id="modal-img" class="modal-img" src="" alt="" />
+      <img id="modal-img" class="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
       <div class="modal-info">
         <span id="modal-price" class="modal-price"></span>
         <p id="modal-desc"></p>
@@ -3729,9 +3758,9 @@
         </div>
         <div class="modal-qty-row">
           <div class="qty-group">
-            <button type="button" id="modal-qty-minus" class="qty-btn" aria-label="Redueix la quantitat">−</button>
+            <button type="button" id="modal-qty-minus" class="qty-btn" aria-label="Redueix la quantitat" data-i18n-aria="decreaseQtyAria">−</button>
             <span id="modal-qty-val" class="qty-val">1</span>
-            <button type="button" id="modal-qty-plus" class="qty-btn" aria-label="Augmenta la quantitat">+</button>
+            <button type="button" id="modal-qty-plus" class="qty-btn" aria-label="Augmenta la quantitat" data-i18n-aria="increaseQtyAria">+</button>
           </div>
           <button type="button" id="modal-add-btn" class="btn-add" data-i18n="addToCart">Afegir a la cistella</button>
         </div>
@@ -3743,29 +3772,31 @@
   <dialog id="search-modal" class="nexe-modal" aria-labelledby="search-modal-title">
     <div class="modal-head">
       <h2 id="search-modal-title" class="drawer__title" data-i18n="searchTitle">Cercar a Nexe Fundació</h2>
-      <button type="button" id="close-search-modal" class="drawer__close" aria-label="Tanca el cercador">
+      <button type="button" id="close-search-modal" class="drawer__close" aria-label="Tanca el cercador" data-i18n-aria="closeSearchAria">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="search-modal__body">
+      <label for="search-input" class="sr-only" data-i18n="searchLabel">Cerca productes, serveis o notícies</label>
       <div class="search-input-wrap">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
         </svg>
-        <input type="search" id="search-input" class="search-input" autocomplete="off" placeholder="Cerca productes, serveis, notícies..." aria-label="Cerca productes, serveis o notícies" />
+        <input type="search" id="search-input" class="search-input" autocomplete="off" placeholder="Cerca productes, serveis, notícies..." />
       </div>
-      <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
+      <p id="search-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      <div id="search-results" class="search-results" role="region" aria-label="Resultats de la cerca" data-i18n-aria="searchResultsAria"></div>
     </div>
   </dialog>
 
   <!-- Botons flotants: Pujar a dalt + Accessibilitat -->
   <div class="floating-dock">
-    <button type="button" id="scroll-top-btn" class="fab-top" hidden aria-label="Pujar a dalt" title="Pujar a dalt">
+    <button type="button" id="scroll-top-btn" class="fab-top" hidden aria-label="Pujar a dalt" data-i18n-aria="scrollTopAria" title="Pujar a dalt" data-i18n-title="scrollTopAria">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
       </svg>
     </button>
-    <button type="button" id="a11y-toggle" class="fab-a11y" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" aria-label="Eines d'accessibilitat">
+    <button type="button" id="a11y-toggle" class="fab-a11y" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" aria-label="Eines d'accessibilitat" data-i18n-aria="a11yToggleAria">
       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="4.5" r="2"/>
         <path d="M19 8.5h-5.2v4.3l2.4 7.7-1.9.6-2.3-6.6-2.3 6.6-1.9-.6 2.4-7.7V8.5H5v-2h14v2z"/>
@@ -3775,10 +3806,10 @@
   </div>
 
   <!-- Panell d'Eines d'Accessibilitat (Zoom, Lupa, Lector amb veu, Contrast...) -->
-  <div id="a11y-panel" class="a11y-panel" role="dialog" aria-labelledby="a11y-panel-title" hidden>
+  <div id="a11y-panel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-panel-title" hidden>
     <div class="drawer__head">
       <h2 id="a11y-panel-title" class="drawer__title" data-i18n="a11yTitle">Accessibilitat</h2>
-      <button type="button" id="close-a11y-panel" class="drawer__close" aria-label="Tanca el panell d'accessibilitat">
+      <button type="button" id="close-a11y-panel" class="drawer__close" aria-label="Tanca el panell d'accessibilitat" data-i18n-aria="closeA11yAria">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
@@ -3787,9 +3818,9 @@
       <div class="a11y-group">
         <span class="a11y-group__title" data-i18n="a11yZoomTitle">Zoom / Mida del text</span>
         <div class="a11y-zoom-row">
-          <button type="button" id="a11y-zoom-out" class="a11y-btn" aria-label="Reduir mida del text">A−</button>
+          <button type="button" id="a11y-zoom-out" class="a11y-btn" aria-label="Reduir mida del text" data-i18n-aria="zoomOutAria">A−</button>
           <span id="a11y-zoom-val" class="a11y-zoom-val">100%</span>
-          <button type="button" id="a11y-zoom-in" class="a11y-btn" aria-label="Augmentar mida del text">A+</button>
+          <button type="button" id="a11y-zoom-in" class="a11y-btn" aria-label="Augmentar mida del text" data-i18n-aria="zoomInAria">A+</button>
         </div>
       </div>
 
@@ -3808,10 +3839,10 @@
           <button type="button" id="tts-stop" class="a11y-btn" data-i18n="ttsStop">⏹ Aturar</button>
         </div>
         <button type="button" id="tts-click-toggle" class="a11y-btn" aria-pressed="false" data-i18n="ttsClickMode">Clic per escoltar</button>
-        <p id="tts-unsupported" class="a11y-tts-msg" hidden>El teu navegador no suporta lectura amb veu.</p>
+        <p id="tts-unsupported" class="a11y-tts-msg" hidden data-i18n="ttsUnsupported">El teu navegador no suporta lectura amb veu.</p>
         <div class="a11y-speed-row">
           <span data-i18n="ttsSpeed">Velocitat:</span>
-          <div class="a11y-speed-btns" role="group" aria-label="Velocitat de lectura">
+          <div class="a11y-speed-btns" role="group" aria-label="Velocitat de lectura" data-i18n-aria="ttsSpeedAria">
             <button type="button" class="a11y-speed-btn" data-tts-rate="0.85" aria-pressed="false">0.85x</button>
             <button type="button" class="a11y-speed-btn" data-tts-rate="1" aria-pressed="true">1x</button>
             <button type="button" class="a11y-speed-btn" data-tts-rate="1.2" aria-pressed="false">1.2x</button>
@@ -3837,13 +3868,13 @@
   <!-- Lupa flotant i guia de lectura -->
   <div id="a11y-lens" class="a11y-lens" hidden aria-hidden="true">
     <span id="a11y-lens-hint" class="a11y-lens__hint">Lupa activa (Esc per tancar)</span>
-    <img id="a11y-lens-img" class="a11y-lens__img" src="" alt="" hidden />
+    <img id="a11y-lens-img" class="a11y-lens__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" hidden />
     <div id="a11y-lens-text" class="a11y-lens__text"></div>
   </div>
   <div id="a11y-guide" class="a11y-guide" hidden aria-hidden="true"></div>
 
   <!-- Bàner de Galetes RGPD + Modal de Configuració -->
-  <aside id="cookie-bar" class="cookie-bar" role="region" aria-label="Avís de galetes RGPD">
+  <div id="cookie-bar" class="cookie-bar" role="region" aria-label="Avís de galetes RGPD" data-i18n-aria="cookieBarAria">
     <div class="container cookie-bar__inner">
       <div class="cookie-bar__text">
         <p>
@@ -3857,29 +3888,29 @@
         <button type="button" id="open-cookie-modal" class="cookie-btn cookie-btn--outline" data-i18n="cookieConfigBtn">Configuració</button>
       </div>
     </div>
-  </aside>
+  </div>
 
   <dialog id="cookie-modal" class="nexe-modal" aria-labelledby="cookie-modal-title">
     <div class="modal-head">
       <h2 id="cookie-modal-title" class="drawer__title" data-i18n="cookieModalTitle">Configuració de galetes RGPD</h2>
-      <button type="button" id="close-cookie-modal" class="drawer__close" aria-label="Tanca la configuració">
+      <button type="button" id="close-cookie-modal" class="drawer__close" aria-label="Tanca la configuració" data-i18n-aria="closeCookieAria">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="cookie-modal__body">
       <div class="cookie-option">
         <div>
-          <h3 data-i18n="cookieStrictTitle">Galetes estrictament necessàries</h3>
-          <p data-i18n="cookieStrictDesc">Sempre actives per guardar les preferències i la cistella.</p>
+          <label for="cookie-strict" class="cookie-option__title" data-i18n="cookieStrictTitle">Galetes estrictament necessàries</label>
+          <p id="cookie-strict-desc" data-i18n="cookieStrictDesc">Sempre actives per guardar les preferències i la cistella.</p>
         </div>
-        <input type="checkbox" checked disabled aria-label="Galetes estrictament necessàries" />
+        <input type="checkbox" id="cookie-strict" checked disabled aria-describedby="cookie-strict-desc" />
       </div>
       <div class="cookie-option">
         <div>
-          <h3 data-i18n="cookieThirdTitle">Galetes de tercers (Analytics)</h3>
-          <p data-i18n="cookieThirdDesc">Ens ajuden a entendre de forma anònima com millorar el web.</p>
+          <label for="cookie-third-party" class="cookie-option__title" data-i18n="cookieThirdTitle">Galetes de tercers (Analytics)</label>
+          <p id="cookie-third-desc" data-i18n="cookieThirdDesc">Ens ajuden a entendre de forma anònima com millorar el web.</p>
         </div>
-        <input type="checkbox" id="cookie-third-party" aria-label="Galetes de tercers" />
+        <input type="checkbox" id="cookie-third-party" aria-describedby="cookie-third-desc" />
       </div>
     </div>
     <div class="cookie-modal__foot">
@@ -4085,6 +4116,7 @@
           price: 2.00,
           cat: 'accessoris',
           badge: 'Accessoris',
+          badgeI18n: { ca: 'Accessoris', es: 'Accesorios', en: 'Accessories' },
           img: 'clauer.png',
           fitContain: true,
           variants: KEYCHAIN_VARIANTS,
@@ -4106,6 +4138,7 @@
           price: 20.00,
           cat: 'accessoris',
           badge: 'Accessoris',
+          badgeI18n: { ca: 'Accessoris', es: 'Accesorios', en: 'Accessories' },
           img: 'Gemini_Generated_Image_3ea04ac64bd410da.jpeg',
           mediaType: 'tshirt',
           sizes: TSHIRT_SIZES,
@@ -4119,71 +4152,169 @@
         {
           id: 'calendari-2027',
           name: 'Calendari Solidari Nexe 2027',
+          nameI18n: {
+            ca: 'Calendari Solidari Nexe 2027',
+            es: 'Calendario Solidario Nexe 2027',
+            en: 'Nexe 2027 Charity Calendar'
+          },
           price: 12.00,
           cat: 'nadal',
           badge: 'Nadal i Calendaris',
+          badgeI18n: { ca: 'Nadal i Calendaris', es: 'Navidad y Calendarios', en: 'Christmas & Calendars' },
           img: 'https://nexefundacio.org/wp-content/uploads/2026/11/Portada-Calendari-Solidari-2027-Nexe-Fundacio.png',
-          desc: '365 dies transformant vides i 12 mesos per compartir mirades, somriures i solidaritat amb els infants de Nexe.'
+          desc: '365 dies transformant vides i 12 mesos per compartir mirades, somriures i solidaritat amb els infants de Nexe.',
+          descI18n: {
+            ca: '365 dies transformant vides i 12 mesos per compartir mirades, somriures i solidaritat amb els infants de Nexe.',
+            es: '365 días transformando vidas y 12 meses para compartir miradas, sonrisas y solidaridad con los niños de Nexe.',
+            en: '365 days transforming lives and 12 months sharing smiles and solidarity with the children at Nexe.'
+          }
         },
         {
           id: 'amic-invisible',
           name: "Calendari de l'Amic Invisible",
+          nameI18n: {
+            ca: "Calendari de l'Amic Invisible",
+            es: 'Calendario del Amigo Invisible',
+            en: 'Secret Santa Charity Calendar'
+          },
           price: 10.00,
           cat: 'nadal',
           badge: 'Nadal i Calendaris',
+          badgeI18n: { ca: 'Nadal i Calendaris', es: 'Navidad y Calendarios', en: 'Christmas & Calendars' },
           img: 'https://nexefundacio.org/wp-content/uploads/2026/11/portadaadvend_hor650.png',
-          desc: 'Un Nadal ple de recursos i petites sorpreses per avançar cap a un món més inclusiu.'
+          desc: 'Un Nadal ple de recursos i petites sorpreses per avançar cap a un món més inclusiu.',
+          descI18n: {
+            ca: 'Un Nadal ple de recursos i petites sorpreses per avançar cap a un món més inclusiu.',
+            es: 'Una Navidad llena de recursos y pequeñas sorpresas para avanzar hacia un mundo más inclusivo.',
+            en: 'A Christmas full of resources and small surprises to move toward a more inclusive world.'
+          }
         },
         {
           id: 'bossa-tela',
           name: 'Bossa de tela orgànica Nexe',
+          nameI18n: {
+            ca: 'Bossa de tela orgànica Nexe',
+            es: 'Bolsa de tela orgánica Nexe',
+            en: 'Nexe Organic Cotton Tote Bag'
+          },
           price: 14.00,
           cat: 'accessoris',
           badge: 'Accessoris',
+          badgeI18n: { ca: 'Accessoris', es: 'Accesorios', en: 'Accessories' },
           img: 'https://nexefundacio.org/wp-content/uploads/2021/10/lleure-nexe-fundacio.jpg',
-          desc: 'Tote bag de cotó orgànic resistent i reutilitzable amb la girafa de Nexe Fundació.'
+          desc: 'Tote bag de cotó orgànic resistent i reutilitzable amb la girafa de Nexe Fundació.',
+          descI18n: {
+            ca: 'Tote bag de cotó orgànic resistent i reutilitzable amb la girafa de Nexe Fundació.',
+            es: 'Tote bag de algodón orgánico resistente y reutilizable con la jirafa de Nexe Fundació.',
+            en: 'Durable, reusable organic cotton tote bag featuring the Nexe Fundació giraffe.'
+          }
         },
         {
           id: 'tassa-girafes',
           name: 'Tassa solidària "Les Girafes Blaves"',
+          nameI18n: {
+            ca: 'Tassa solidària "Les Girafes Blaves"',
+            es: 'Taza solidaria "Les Girafes Blaves"',
+            en: '"Les Girafes Blaves" Charity Mug'
+          },
           price: 11.50,
           cat: 'accessoris',
           badge: 'Accessoris',
+          badgeI18n: { ca: 'Accessoris', es: 'Accesorios', en: 'Accessories' },
           img: 'https://nexefundacio.org/wp-content/uploads/2021/10/Families.jpg',
-          desc: 'Tassa de ceràmica il·lustrada apta per a microones i rentavaixelles per sumar capacitats cada matí.'
+          desc: 'Tassa de ceràmica il·lustrada apta per a microones i rentavaixelles per sumar capacitats cada matí.',
+          descI18n: {
+            ca: 'Tassa de ceràmica il·lustrada apta per a microones i rentavaixelles per sumar capacitats cada matí.',
+            es: 'Taza de cerámica ilustrada apta para microondas y lavavajillas para sumar capacidades cada mañana.',
+            en: 'Illustrated ceramic mug, microwave and dishwasher safe, supporting inclusion every morning.'
+          }
         },
         {
           id: 'conte-girafa',
           name: 'Conte il·lustrat "La Girafa que somiava en blau"',
+          nameI18n: {
+            ca: 'Conte il·lustrat "La Girafa que somiava en blau"',
+            es: 'Cuento ilustrado "La Jirafa que soñaba en azul"',
+            en: 'Illustrated Book "The Giraffe Who Dreamed in Blue"'
+          },
           price: 15.00,
           cat: 'llibres',
           badge: 'Llibres i Contes',
+          badgeI18n: { ca: 'Llibres i Contes', es: 'Libros y Cuentos', en: 'Books & Stories' },
           img: 'https://nexefundacio.org/wp-content/uploads/2021/10/laia-cae.jpg',
-          desc: 'Una història tendra i positiva per explicar la diversitat funcional a infants, famílies i escoles.'
+          desc: 'Una història tendra i positiva per explicar la diversitat funcional a infants, famílies i escoles.',
+          descI18n: {
+            ca: 'Una història tendra i positiva per explicar la diversitat funcional a infants, famílies i escoles.',
+            es: 'Una historia tierna y positiva para explicar la diversidad funcional a niños, familias y escuelas.',
+            en: 'A warm, positive story to introduce functional diversity to children, families, and schools.'
+          }
         },
         {
           id: 'polsera-nexe',
           name: 'Polsera solidària Nexe',
+          nameI18n: {
+            ca: 'Polsera solidària Nexe',
+            es: 'Pulsera solidaria Nexe',
+            en: 'Nexe Charity Bracelet'
+          },
           price: 4.50,
           cat: 'accessoris',
           badge: 'Accessoris',
+          badgeI18n: { ca: 'Accessoris', es: 'Accesorios', en: 'Accessories' },
           img: 'https://nexefundacio.org/wp-content/uploads/2021/10/sensibilitzacio.jpg',
-          desc: 'Polsera de tela teixida en blau i taronja Nexe, ideal per portar i regalar visibilitat.'
+          desc: 'Polsera de tela teixida en blau i taronja Nexe, ideal per portar i regalar visibilitat.',
+          descI18n: {
+            ca: 'Polsera de tela teixida en blau i taronja Nexe, ideal per portar i regalar visibilitat.',
+            es: 'Pulsera de tela tejida en azul y naranja Nexe, ideal para llevar y regalar visibilidad.',
+            en: 'Woven fabric bracelet in Nexe blue and orange, ideal to wear and share awareness.'
+          }
         },
         {
           id: 'pack-celebracions',
           name: 'Pack detalls solidaris per a celebracions',
+          nameI18n: {
+            ca: 'Pack detalls solidaris per a celebracions',
+            es: 'Pack detalles solidarios para celebraciones',
+            en: 'Charity Favors Pack for Celebrations'
+          },
           price: 25.00,
           cat: 'celebracions',
           badge: 'Celebracions',
+          badgeI18n: { ca: 'Celebracions', es: 'Celebraciones', en: 'Celebrations' },
           img: 'https://nexefundacio.org/wp-content/uploads/2021/10/formacio-NEXE.jpg',
-          desc: 'Targetes i detalls personalitzables per a casaments, batejos, comunions i esdeveniments solidaris.'
+          desc: 'Targetes i detalls personalitzables per a casaments, batejos, comunions i esdeveniments solidaris.',
+          descI18n: {
+            ca: 'Targetes i detalls personalitzables per a casaments, batejos, comunions i esdeveniments solidaris.',
+            es: 'Tarjetas y detalles personalizables para bodas, bautizos, comuniones y eventos solidarios.',
+            en: 'Customizable charity cards and favors for weddings, baptisms, communions, and events.'
+          }
         }
       ];
 
       const I18N = {
         ca: {
+          pageTitleHome: 'Nexe Fundació — Acompanyem la infància amb pluridiscapacitat',
+          brandAlt: 'Nexe Fundació — Inici',
           skipLink: 'Vés al contingut principal', home: 'Inici', shopName: 'Regals solidaris', btnDona: 'DONA',
+          newTab: ' (obre en una pestanya nova)',
+          menuTitle: 'Menú', closeMenuAria: 'Tanca el menú', closeCartAria: 'Tanca la cistella',
+          openMenuAria: 'Obre el menú de navegació', langBtnAria: "Canvia d'idioma", langMenuAria: "Selecciona l'idioma", langsGroupAria: 'Idiomes',
+          searchBtnAria: 'Cercar al web (Ctrl+K)', searchLabel: 'Cerca productes, serveis o notícies', searchResultsAria: 'Resultats de la cerca',
+          navMainAria: 'Navegació principal', navMobileAria: 'Navegació mòbil', anniversaryAria: 'Nexe Fundació — 45 anys',
+          verticalLogoAlt: 'Logotip vertical de Nexe Fundació', partnersAria: "Logotips d'institucions i empreses compromeses",
+          euAlt: 'Finançat per la Unió Europea', networksAria: 'Entitats i federacions', breadcrumbAria: "Fil d'Ariadna",
+          filterGroupAria: 'Filtrar per categoria', carouselRoleDesc: 'carrusel', slideRoleDesc: 'diapositiva', goToSlide: 'Anar a la diapositiva',
+          socialFbAria: 'Facebook (obre en una pestanya nova)', socialXAria: 'X / Twitter (obre en una pestanya nova)',
+          socialIgAria: 'Instagram (obre en una pestanya nova)', socialYtAria: 'YouTube (obre en una pestanya nova)',
+          socialLiAria: 'LinkedIn (obre en una pestanya nova)', closeQuickViewAria: 'Tanca la vista ràpida',
+          decreaseQtyAria: 'Redueix la quantitat', increaseQtyAria: 'Augmenta la quantitat',
+          decreaseQtyOf: 'Redueix quantitat de', increaseQtyOf: 'Augmenta quantitat de',
+          closeSearchAria: 'Tanca el cercador', scrollTopAria: 'Pujar a dalt', a11yToggleAria: "Eines d'accessibilitat",
+          closeA11yAria: "Tanca el panell d'accessibilitat", zoomOutAria: 'Reduir mida del text', zoomInAria: 'Augmentar mida del text',
+          ttsSpeedAria: 'Velocitat de lectura', ttsUnsupported: 'El teu navegador no suporta lectura amb veu.', closeCookieAria: 'Tanca la configuració',
+          heroCarouselAria: 'Diapositives destacades', heroPrevAria: 'Diapositiva anterior', heroNextAria: 'Diapositiva següent', heroDotsAria: 'Selecció de diapositiva',
+          heroPauseAria: 'Pausa la reproducció automàtica', heroPlayAria: 'Reprodueix el carrusel automàticament',
+          slideWord: 'Diapositiva', ofWord: 'de',
           navPluri: 'Què és la pluridiscapacitat', navPluriShort: 'La pluridiscapacitat',
           navFundacio: 'Fundació', navQuiSom: 'Qui som', navMissio: 'Missió, visió i valors',
           navTransparencia: 'Transparència', navReconeixements: 'Reconeixements',
@@ -4195,9 +4326,14 @@
           slide1Desc: '365 dies transformant vides - Dona suport a la infància amb pluridiscapacitat', slide1Btn: 'ADQUIRIR AQUÍ',
           slide2Desc: 'Un Nadal ple de recursos i petites sorpreses per avançar cap a un món més inclusiu.', slide2Btn: 'DESCOBREIX-LO',
           slide3Title: 'Memòria Anual 2025', slide3Desc: 'Més impacte, més futur', slideClick: 'Clic aquí',
+          slide3Sr: ' — Memòria Anual 2025 (PDF, obre en una pestanya nova)',
           slide4Title: 'Col·labora amb Nexe', slide4Btn: 'COL·LABORA',
           slide5Title: 'Gina, el documental de Nexe Fundació', slide5Desc: 'Descobreix el curt documental de Nexe que visibilitza la realitat dels infants amb pluridiscapacitat i les seves famílies.',
+          slide5Sr: ' — Gina, el documental de Nexe Fundació',
           slide6Title: '45 anys junts', slide6Desc: 'Obrint camí i acompanyant als infants amb pluridiscapacitat i les seves famílies.', slide6Btn: 'Els nostres serveis',
+          introP1: '<b>Nexe Fundació</b> som una entitat que treballem des de fa 45 anys amb la voluntat de millorar la qualitat de vida dels infants amb pluridiscapacitat i les seves famílies i defensar els seus drets.',
+          introP2: 'Al llarg de la nostra trajectòria, hem creat una xarxa de serveis innovadors i pioners – reconeguts en l’àmbit estatal i europeu – per donar resposta a les necessitats dels infants i les seves famílies, afavorint la seva autonomia i socialització.',
+          introP3: 'Així mateix, compartim la nostra expertesa formant altres professionals, desenvolupant projectes de recerca i sensibilitzant la societat.',
           srvTitle1: 'Serveis', srvTitle2: 'FUNDACIÓ', newsTitle1: 'Actualitat',
           partTitle1: 'Institucions i Empreses', partTitle2: 'Compromeses', netTitle1: 'Formem', netTitle2: 'PART',
           ctaTitle: 'Ara, més que mai, ens pots ajudar!', ctaCollab: 'Col·labora amb Nexe',
@@ -4206,22 +4342,54 @@
           backHome: "Tornar a l'inici", catAll: 'Tots', catNadal: 'Nadal i Calendaris', catAcc: 'Accessoris', catLlibres: 'Llibres i Contes', catCel: 'Celebracions',
           sortLabel: 'Ordenar:', sortFeatured: 'Destacats', sortAsc: 'Preu: menor a major', sortDesc: 'Preu: major a menor',
           addToCart: 'Afegir a la cistella', quickView: 'Vista ràpida', productsWord: 'productes', chooseColor: 'Tria color:', chooseSize: 'Tria talla:', sizeWord: 'Talla',
+          addedToCartMsg: 'afegit a la cistella.',
+          navigatedTo: 'Has navegat a',
           trustWord1: 'Per què', trustWord2: 'Regals Solidaris?',
           trust1Title: '100 % solidari', trust1Desc: "Cada euro recaptat finança directament l'atenció precoç, l'escola especialitzada i els programes de Respir i Lleure.",
           trust2Title: 'Recollida a Gràcia o enviament', trust2Desc: 'Pots rebre el teu paquet a domicili o recollir-lo directament a la nostra seu del barri de Gràcia (Barcelona).',
           trust3Title: 'Certificat i suport', trust3Desc: "T'assessorem per a celebracions, centres educatius i empreses al 93 285 32 40 o a info@nexefundacio.org.",
+          footerHeading: 'Informació i enllaços de Nexe Fundació',
+          footerBio: '<strong>Nexe Fundació</strong> és una entitat privada especialitzada en l’atenció a infants amb pluridiscapacitat i a les seves famílies, s’ofereixen recursos globals i individualitzats a les necessitats educatives, sanitàries i psicosocials de l’infant, des del naixement i suport a la família. Nexe es va constituir com a Fundació l’any 1991, en el marc d’<strong>un dels primers centres d’atenció precoç de Catalunya el 1981.</strong>',
           footerCol1: 'Sobre Nexe', contactWord: 'Contacte', contactLink: 'Contacte →', shopQuickLink: 'Regals solidaris →',
+          socialAria: 'Xarxes socials',
           copyright: '© 2026 Nexe Fundació — Tots els drets reservats', legalNotice: 'Avís legal', privacy: 'Política de privacitat', cookies: 'Política de cookies', ethics: 'Canal ètic',
           cartTitle: 'Cistella', subtotal: 'Subtotal', checkout: 'Finalitzar comanda solidària', clearCart: 'Buidar cistella',
+          cartEmpty: 'No hi ha productes a la cistella.', visitShop: 'Visitar Regals Solidaris', remove: 'Eliminar',
+          orderSuccess: 'Gràcies! Hem registrat la teva sol·licitud de comanda solidària. Ens posarem en contacte amb tu.',
+          cookieBarAria: 'Avís de galetes RGPD',
+          cookieText: 'Utilitzem cookies per donar-vos la millor experiència a la nostra web. Pots configurar-les a', cookieConfig: 'CONFIGURACIÓ',
+          cookieAcceptAll: 'Acceptar totes', cookieNecessary: 'Només necessàries', cookieConfigBtn: 'Configuració',
+          cookieModalTitle: 'Configuració de galetes RGPD', cookieStrictTitle: 'Galetes estrictament necessàries', cookieStrictDesc: 'Sempre actives per guardar les preferències i la cistella.',
           cookieThirdTitle: 'Galetes de tercers (Analytics)', cookieThirdDesc: 'Ens ajuden a entendre de forma anònima com millorar el web.', cookieSave: 'Desa els canvis',
-          searchTitle: 'Cercar a Nexe Fundació', searchPlaceholder: 'Cerca productes, serveis, notícies...', searchEmpty: 'No s’han trobat resultats.',
+          searchTitle: 'Cercar a Nexe Fundació', searchPlaceholder: 'Cerca productes, serveis, notícies...', searchEmpty: 'No s’han trobat resultats.', searchResultsFound: 'resultats trobats.',
           a11yBtn: 'Accessibilitat', a11yTitle: 'Accessibilitat', a11yZoomTitle: 'Zoom / Mida del text',
           a11yLensTitle: 'Lupa de lectura', a11yLensBtn: 'Activar lupa visual', a11yLensHint: 'Lupa activa (Esc per tancar)',
           a11yTtsTitle: 'Lector amb veu', ttsPlay: '▶ Llegir', ttsPause: '⏸ Pausa', ttsStop: '⏹ Aturar', ttsClickMode: 'Clic per escoltar', ttsSpeed: 'Velocitat:',
           a11yVisualTitle: 'Opcions visuals', a11yContrast: 'Alt contrast', a11yDyslexia: 'Lectura fàcil', a11yGuide: 'Guia lectura', a11yLinks: 'Ressaltar enllaços', a11yReset: 'Restablir tot'
         },
         es: {
+          pageTitleHome: 'Nexe Fundació — Acompañamos a la infancia con pluridiscapacidad',
+          brandAlt: 'Nexe Fundació — Inicio',
           skipLink: 'Ir al contenido principal', home: 'Inicio', shopName: 'Regalos solidarios', btnDona: 'DONA',
+          newTab: ' (abre en una pestaña nueva)',
+          menuTitle: 'Menú', closeMenuAria: 'Cerrar el menú', closeCartAria: 'Cerrar la cesta',
+          openMenuAria: 'Abrir el menú de navegación', langBtnAria: 'Cambiar de idioma', langMenuAria: 'Selecciona el idioma', langsGroupAria: 'Idiomas',
+          searchBtnAria: 'Buscar en la web (Ctrl+K)', searchLabel: 'Busca productos, servicios o noticias', searchResultsAria: 'Resultados de la búsqueda',
+          navMainAria: 'Navegación principal', navMobileAria: 'Navegación móvil', anniversaryAria: 'Nexe Fundació — 45 años',
+          verticalLogoAlt: 'Logotipo vertical de Nexe Fundació', partnersAria: 'Logotipos de instituciones y empresas comprometidas',
+          euAlt: 'Financiado por la Unión Europea', networksAria: 'Entidades y federaciones', breadcrumbAria: 'Ruta de navegación',
+          filterGroupAria: 'Filtrar por categoría', carouselRoleDesc: 'carrusel', slideRoleDesc: 'diapositiva', goToSlide: 'Ir a la diapositiva',
+          socialFbAria: 'Facebook (abre en una pestaña nueva)', socialXAria: 'X / Twitter (abre en una pestaña nueva)',
+          socialIgAria: 'Instagram (abre en una pestaña nueva)', socialYtAria: 'YouTube (abre en una pestaña nueva)',
+          socialLiAria: 'LinkedIn (abre en una pestaña nueva)', closeQuickViewAria: 'Cerrar la vista rápida',
+          decreaseQtyAria: 'Reducir la cantidad', increaseQtyAria: 'Aumentar la cantidad',
+          decreaseQtyOf: 'Reducir cantidad de', increaseQtyOf: 'Aumentar cantidad de',
+          closeSearchAria: 'Cerrar el buscador', scrollTopAria: 'Subir arriba', a11yToggleAria: 'Herramientas de accesibilidad',
+          closeA11yAria: 'Cerrar el panel de accesibilidad', zoomOutAria: 'Reducir tamaño del texto', zoomInAria: 'Aumentar tamaño del texto',
+          ttsSpeedAria: 'Velocidad de lectura', ttsUnsupported: 'Tu navegador no admite lectura con voz.', closeCookieAria: 'Cerrar la configuración',
+          heroCarouselAria: 'Diapositivas destacadas', heroPrevAria: 'Diapositiva anterior', heroNextAria: 'Diapositiva siguiente', heroDotsAria: 'Selección de diapositiva',
+          heroPauseAria: 'Pausar la reproducción automática', heroPlayAria: 'Reproducir el carrusel automáticamente',
+          slideWord: 'Diapositiva', ofWord: 'de',
           navPluri: 'Qué es la pluridiscapacidad', navPluriShort: 'La pluridiscapacidad',
           navFundacio: 'Fundación', navQuiSom: 'Quiénes somos', navMissio: 'Misión, visión y valores',
           navTransparencia: 'Transparencia', navReconeixements: 'Reconocimientos',
@@ -4233,9 +4401,14 @@
           slide1Desc: '365 días transformando vidas - Apoya a la infancia con pluridiscapacidad', slide1Btn: 'ADQUIRIR AQUÍ',
           slide2Desc: 'Una Navidad llena de recursos y pequeñas sorpresas para avanzar hacia un mundo más inclusivo.', slide2Btn: 'DESCÚBRELO',
           slide3Title: 'Memoria Anual 2025', slide3Desc: 'Más impacto, más futuro', slideClick: 'Clic aquí',
+          slide3Sr: ' — Memoria Anual 2025 (PDF, abre en una pestaña nueva)',
           slide4Title: 'Colabora con Nexe', slide4Btn: 'COLABORA',
           slide5Title: 'Gina, el documental de Nexe Fundació', slide5Desc: 'Descubre el corto documental de Nexe que visibiliza la realidad de los niños con pluridiscapacidad y sus familias.',
+          slide5Sr: ' — Gina, el documental de Nexe Fundació',
           slide6Title: '45 años juntos', slide6Desc: 'Abriendo camino y acompañando a los niños con pluridiscapacidad y sus familias.', slide6Btn: 'Nuestros servicios',
+          introP1: '<b>Nexe Fundació</b> somos una entidad que trabajamos desde hace 45 años con la voluntad de mejorar la calidad de vida de los niños y niñas con pluridiscapacidad y sus familias y defender sus derechos.',
+          introP2: 'A lo largo de nuestra trayectoria, hemos creado una red de servicios innovadores y pioneros – reconocidos en el ámbito estatal y europeo – para dar respuesta a las necesidades de los niños y sus familias, favoreciendo su autonomía y socialización.',
+          introP3: 'Asimismo, compartimos nuestra experiencia formando a otros profesionales, desarrollando proyectos de investigación y sensibilizando a la sociedad.',
           srvTitle1: 'Servicios', srvTitle2: 'FUNDACIÓN', newsTitle1: 'Actualidad',
           partTitle1: 'Instituciones y Empresas', partTitle2: 'Comprometidas', netTitle1: 'Formamos', netTitle2: 'PARTE',
           ctaTitle: '¡Ahora, más que nunca, nos puedes ayudar!', ctaCollab: 'Colabora con Nexe',
@@ -4244,22 +4417,54 @@
           backHome: 'Volver al inicio', catAll: 'Todos', catNadal: 'Navidad y Calendarios', catAcc: 'Accesorios', catLlibres: 'Libros y Cuentos', catCel: 'Celebraciones',
           sortLabel: 'Ordenar:', sortFeatured: 'Destacados', sortAsc: 'Precio: menor a mayor', sortDesc: 'Precio: mayor a menor',
           addToCart: 'Añadir a la cesta', quickView: 'Vista rápida', productsWord: 'productos', chooseColor: 'Elige color:', chooseSize: 'Elige talla:', sizeWord: 'Talla',
+          addedToCartMsg: 'añadido a la cesta.',
+          navigatedTo: 'Has navegado a',
           trustWord1: '¿Por qué', trustWord2: 'Regalos Solidarios?',
           trust1Title: '100 % solidario', trust1Desc: 'Cada euro recaudado financia directamente la atención precoz, la escuela especializada y los programas de Respir i Lleure.',
           trust2Title: 'Recogida en Gràcia o envío', trust2Desc: 'Puedes recibir tu paquete a domicilio o recogerlo directamente en nuestra sede del barrio de Gràcia (Barcelona).',
           trust3Title: 'Certificado y soporte', trust3Desc: 'Te asesoramos para celebraciones, centros educativos y empresas en el 93 285 32 40 o en info@nexefundacio.org.',
+          footerHeading: 'Información y enlaces de Nexe Fundació',
+          footerBio: '<strong>Nexe Fundació</strong> es una entidad privada especializada en la atención a niños y niñas con pluridiscapacidad y a sus familias, ofreciendo recursos globales e individualizados a las necesidades educativas, sanitarias y psicosociales del menor desde el nacimiento y apoyo a la familia. Nexe se constituyó como Fundación en 1991, en el marco de <strong>uno de los primeros centros de atención precoz de Cataluña en 1981.</strong>',
           footerCol1: 'Sobre Nexe', contactWord: 'Contacto', contactLink: 'Contacto →', shopQuickLink: 'Regalos solidarios →',
+          socialAria: 'Redes sociales',
           copyright: '© 2026 Nexe Fundació — Todos los derechos reservados', legalNotice: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies', ethics: 'Canal ético',
           cartTitle: 'Cesta', subtotal: 'Subtotal', checkout: 'Finalizar pedido solidario', clearCart: 'Vaciar cesta',
+          cartEmpty: 'No hay productos en la cesta.', visitShop: 'Visitar Regalos Solidarios', remove: 'Eliminar',
+          orderSuccess: '¡Gracias! Hemos registrado tu solicitud de pedido solidario. Nos pondremos en contacto contigo.',
+          cookieBarAria: 'Aviso de cookies RGPD',
+          cookieText: 'Utilizamos cookies para ofrecerte la mejor experiencia. Puedes configurarlas en', cookieConfig: 'CONFIGURACIÓN',
+          cookieAcceptAll: 'Aceptar todas', cookieNecessary: 'Solo necesarias', cookieConfigBtn: 'Configuración',
+          cookieModalTitle: 'Configuración de cookies RGPD', cookieStrictTitle: 'Cookies estrictamente necesarias', cookieStrictDesc: 'Siempre activas para guardar tus preferencias y la cesta.',
           cookieThirdTitle: 'Cookies de terceros (Analytics)', cookieThirdDesc: 'Nos ayudan a entender de forma anónima cómo mejorar la web.', cookieSave: 'Guardar cambios',
-          searchTitle: 'Buscar en Nexe Fundació', searchPlaceholder: 'Busca productos, servicios, noticias...', searchEmpty: 'No se han encontrado resultados.',
+          searchTitle: 'Buscar en Nexe Fundació', searchPlaceholder: 'Busca productos, servicios, noticias...', searchEmpty: 'No se han encontrado resultados.', searchResultsFound: 'resultados encontrados.',
           a11yBtn: 'Accesibilidad', a11yTitle: 'Accesibilidad', a11yZoomTitle: 'Zoom / Tamaño del texto',
           a11yLensTitle: 'Lupa de lectura', a11yLensBtn: 'Activar lupa visual', a11yLensHint: 'Lupa activa (Esc para cerrar)',
           a11yTtsTitle: 'Lector con voz', ttsPlay: '▶ Leer', ttsPause: '⏸ Pausa', ttsStop: '⏹ Detener', ttsClickMode: 'Clic para escuchar', ttsSpeed: 'Velocidad:',
           a11yVisualTitle: 'Opciones visuales', a11yContrast: 'Alto contraste', a11yDyslexia: 'Lectura fácil', a11yGuide: 'Guía lectura', a11yLinks: 'Resaltar enlaces', a11yReset: 'Restablecer todo'
         },
         en: {
+          pageTitleHome: 'Nexe Fundació — Supporting children with multiple disabilities',
+          brandAlt: 'Nexe Fundació — Home',
           skipLink: 'Skip to main content', home: 'Home', shopName: 'Charity Gifts', btnDona: 'DONATE',
+          newTab: ' (opens in a new tab)',
+          menuTitle: 'Menu', closeMenuAria: 'Close menu', closeCartAria: 'Close cart',
+          openMenuAria: 'Open navigation menu', langBtnAria: 'Change language', langMenuAria: 'Select language', langsGroupAria: 'Languages',
+          searchBtnAria: 'Search website (Ctrl+K)', searchLabel: 'Search products, services, or news', searchResultsAria: 'Search results',
+          navMainAria: 'Main navigation', navMobileAria: 'Mobile navigation', anniversaryAria: 'Nexe Fundació — 45 years',
+          verticalLogoAlt: 'Nexe Fundació vertical logo', partnersAria: 'Committed institutions and companies logos',
+          euAlt: 'Funded by the European Union', networksAria: 'Organizations and federations', breadcrumbAria: 'Breadcrumb',
+          filterGroupAria: 'Filter by category', carouselRoleDesc: 'carousel', slideRoleDesc: 'slide', goToSlide: 'Go to slide',
+          socialFbAria: 'Facebook (opens in a new tab)', socialXAria: 'X / Twitter (opens in a new tab)',
+          socialIgAria: 'Instagram (opens in a new tab)', socialYtAria: 'YouTube (opens in a new tab)',
+          socialLiAria: 'LinkedIn (opens in a new tab)', closeQuickViewAria: 'Close quick view',
+          decreaseQtyAria: 'Decrease quantity', increaseQtyAria: 'Increase quantity',
+          decreaseQtyOf: 'Decrease quantity of', increaseQtyOf: 'Increase quantity of',
+          closeSearchAria: 'Close search', scrollTopAria: 'Back to top', a11yToggleAria: 'Accessibility tools',
+          closeA11yAria: 'Close accessibility panel', zoomOutAria: 'Decrease text size', zoomInAria: 'Increase text size',
+          ttsSpeedAria: 'Reading speed', ttsUnsupported: 'Your browser does not support speech synthesis.', closeCookieAria: 'Close settings',
+          heroCarouselAria: 'Featured slides', heroPrevAria: 'Previous slide', heroNextAria: 'Next slide', heroDotsAria: 'Slide selection',
+          heroPauseAria: 'Pause automatic slideshow', heroPlayAria: 'Play automatic slideshow',
+          slideWord: 'Slide', ofWord: 'of',
           navPluri: 'What is multiple disability', navPluriShort: 'Multiple disability',
           navFundacio: 'Foundation', navQuiSom: 'About us', navMissio: 'Mission, vision & values',
           navTransparencia: 'Transparency', navReconeixements: 'Awards',
@@ -4271,9 +4476,14 @@
           slide1Desc: '365 days transforming lives - Support children with multiple disabilities', slide1Btn: 'GET IT HERE',
           slide2Desc: 'A Christmas full of resources and surprises towards a more inclusive world.', slide2Btn: 'DISCOVER IT',
           slide3Title: 'Annual Report 2025', slide3Desc: 'More impact, more future', slideClick: 'Click here',
+          slide3Sr: ' — Annual Report 2025 (PDF, opens in a new tab)',
           slide4Title: 'Support Nexe', slide4Btn: 'GET INVOLVED',
           slide5Title: 'Gina, the Nexe Fundació documentary', slide5Desc: 'Watch our short documentary showcasing the reality of children with multiple disabilities and their families.',
+          slide5Sr: ' — Gina, the Nexe Fundació documentary',
           slide6Title: '45 years together', slide6Desc: 'Paving the way and supporting children with multiple disabilities and their families.', slide6Btn: 'Our services',
+          introP1: '<b>Nexe Fundació</b> is an organization that has been working for 45 years to improve the quality of life of children with multiple disabilities and their families and to defend their rights.',
+          introP2: 'Throughout our history, we have built a network of pioneering, innovative services – recognized across Spain and Europe – to meet the needs of children and their families, promoting autonomy and social inclusion.',
+          introP3: 'We also share our expertise by training other professionals, conducting research projects, and raising public awareness.',
           srvTitle1: 'Services', srvTitle2: 'FOUNDATION', newsTitle1: 'Latest News',
           partTitle1: 'Committed Institutions', partTitle2: '& Companies', netTitle1: 'We are', netTitle2: 'PART OF',
           ctaTitle: 'Now, more than ever, you can help us!', ctaCollab: 'Support Nexe',
@@ -4282,15 +4492,26 @@
           backHome: 'Back to home', catAll: 'All', catNadal: 'Christmas & Calendars', catAcc: 'Accessories', catLlibres: 'Books & Stories', catCel: 'Celebrations',
           sortLabel: 'Sort:', sortFeatured: 'Featured', sortAsc: 'Price: low to high', sortDesc: 'Price: high to low',
           addToCart: 'Add to cart', quickView: 'Quick view', productsWord: 'products', chooseColor: 'Choose color:', chooseSize: 'Choose size:', sizeWord: 'Size',
+          addedToCartMsg: 'added to cart.',
+          navigatedTo: 'Navigated to',
           trustWord1: 'Why choose', trustWord2: 'Charity Gifts?',
           trust1Title: '100% charity', trust1Desc: 'Every euro raised directly funds early care, special education, and Respir i Lleure programs.',
           trust2Title: 'Gràcia pickup or delivery', trust2Desc: 'Get your order delivered at home or pick it up directly at our headquarters in Gràcia (Barcelona).',
           trust3Title: 'Certificate & support', trust3Desc: 'We assist with celebrations, schools, and corporate orders at 93 285 32 40 or info@nexefundacio.org.',
+          footerHeading: 'Nexe Fundació information and links',
+          footerBio: '<strong>Nexe Fundació</strong> is a private organization specializing in supporting children with multiple disabilities and their families, providing holistic and individualized educational, healthcare, and psychosocial resources from birth. Nexe was established as a Foundation in 1991, rooted in <strong>one of the first early intervention centers in Catalonia in 1981.</strong>',
           footerCol1: 'About Nexe', contactWord: 'Contact', contactLink: 'Contact →', shopQuickLink: 'Charity gifts →',
+          socialAria: 'Social networks',
           copyright: '© 2026 Nexe Fundació — All rights reserved', legalNotice: 'Legal notice', privacy: 'Privacy policy', cookies: 'Cookie policy', ethics: 'Ethics channel',
           cartTitle: 'Cart', subtotal: 'Subtotal', checkout: 'Complete charity order', clearCart: 'Clear cart',
+          cartEmpty: 'Your cart is empty.', visitShop: 'Visit Charity Gifts', remove: 'Remove',
+          orderSuccess: 'Thank you! Your charity order request has been registered. We will contact you shortly.',
+          cookieBarAria: 'GDPR cookie notice',
+          cookieText: 'We use cookies to give you the best experience. You can manage them in', cookieConfig: 'SETTINGS',
+          cookieAcceptAll: 'Accept all', cookieNecessary: 'Necessary only', cookieConfigBtn: 'Settings',
+          cookieModalTitle: 'GDPR Cookie Settings', cookieStrictTitle: 'Strictly necessary cookies', cookieStrictDesc: 'Always active to save your preferences and cart.',
           cookieThirdTitle: 'Third-party cookies (Analytics)', cookieThirdDesc: 'Help us anonymously understand how to improve our website.', cookieSave: 'Save changes',
-          searchTitle: 'Search Nexe Fundació', searchPlaceholder: 'Search products, services, news...', searchEmpty: 'No results found.',
+          searchTitle: 'Search Nexe Fundació', searchPlaceholder: 'Search products, services, news...', searchEmpty: 'No results found.', searchResultsFound: 'results found.',
           a11yBtn: 'Accessibility', a11yTitle: 'Accessibility', a11yZoomTitle: 'Zoom / Text size',
           a11yLensTitle: 'Reading magnifier', a11yLensBtn: 'Enable visual magnifier', a11yLensHint: 'Magnifier active (Esc to close)',
           a11yTtsTitle: 'Voice reader', ttsPlay: '▶ Read', ttsPause: '⏸ Pause', ttsStop: '⏹ Stop', ttsClickMode: 'Click to listen', ttsSpeed: 'Speed:',
@@ -4345,15 +4566,30 @@
           history.pushState(null, '', targetHash);
         }
 
+        const t = I18N[currentLang];
         document.title = isShop
-          ? `${I18N[currentLang].shopName} — Nexe Fundació`
-          : 'Nexe Fundació — Acompanyem la infància amb pluridiscapacitat';
+          ? `${t.shopName} — Nexe Fundació`
+          : t.pageTitleHome;
+
+        const headerGifts = document.getElementById('header-gifts-link');
+        if (headerGifts) {
+          if (isShop) headerGifts.setAttribute('aria-current', 'page');
+          else headerGifts.removeAttribute('aria-current');
+        }
+        document.querySelectorAll('.mob-menu__link[data-nav-view]').forEach((a) => {
+          const matches = (a.dataset.navView === 'shop') === isShop;
+          if (matches) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
 
         closeDrawer(false);
         closeSubmenus();
         closeLangDropdown();
 
-        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        if (!options.initialLoad) {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+          liveRegion.textContent = `${t.navigatedTo} ${isShop ? t.shopName : t.home}.`;
+        }
 
         if (isShop && options.focusProductId) {
           currentCat = 'all';
@@ -4364,9 +4600,14 @@
             if (card) {
               card.classList.add('product-card--highlight');
               card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+              const cardBtn = card.querySelector('.btn-add');
+              if (cardBtn) cardBtn.focus({ preventScroll: true });
               setTimeout(() => card.classList.remove('product-card--highlight'), 2400);
             }
           }, 120);
+        } else if (!options.initialLoad) {
+          const heading = document.getElementById(isShop ? 'shop-heading' : 'nexe-heading');
+          if (heading) heading.focus({ preventScroll: true });
         }
       }
 
@@ -4377,16 +4618,16 @@
         navigateTo(navTrigger.dataset.navView, { focusProductId: navTrigger.dataset.focusProduct || null });
       });
 
-      function syncFromHash() {
+      function syncFromHash(initialLoad = false) {
         const h = window.location.hash;
         if (h === '#regals-solidaris') {
-          navigateTo('shop', { fromHash: true });
+          navigateTo('shop', { fromHash: true, initialLoad });
         } else {
-          navigateTo('home', { fromHash: true });
+          navigateTo('home', { fromHash: true, initialLoad });
         }
       }
 
-      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('hashchange', () => syncFromHash(false));
 
       /* =====================================================================
          3. CATÀLEG, FILTRES I VISTA RÀPIDA DE PRODUCTES
@@ -4405,6 +4646,7 @@
         gridEl.innerHTML = list.map((p) => {
           const pName = p.nameI18n ? p.nameI18n[currentLang] : p.name;
           const pDesc = p.descI18n ? p.descI18n[currentLang] : p.desc;
+          const pBadge = p.badgeI18n ? p.badgeI18n[currentLang] : p.badge;
           const hasVariants = Boolean(p.variants && p.variants.length);
           const hasSizes = Boolean(p.sizes && p.sizes.length);
           const activeVarId = hasVariants ? (selectedCardVariants[p.id] || p.variants[0].id) : null;
@@ -4433,6 +4675,7 @@
                     type="button"
                     class="color-swatch"
                     role="radio"
+                    tabindex="${v.id === activeVarId ? '0' : '-1'}"
                     aria-checked="${String(v.id === activeVarId)}"
                     aria-label="${v.label[currentLang]}"
                     title="${v.label[currentLang]}"
@@ -4454,6 +4697,7 @@
                     type="button"
                     class="size-pill"
                     role="radio"
+                    tabindex="${sz === activeSize ? '0' : '-1'}"
                     aria-checked="${String(sz === activeSize)}"
                     data-card-size="${p.id}"
                     data-size-val="${sz}"
@@ -4466,7 +4710,7 @@
           return `
           <article class="product-card" data-product-card="${p.id}">
             <figure class="${mediaClass}">
-              <span class="product-badge">${p.badge}</span>
+              <span class="product-badge">${pBadge}</span>
               <img src="${imgSrc}" alt="${pName}${activeVar ? ' — ' + activeVar.label[currentLang] : ''}" loading="lazy"${imgStyle}${imgHandlers} />
             </figure>
             <div class="product-card__body">
@@ -4503,14 +4747,6 @@
         if (!imgEl || imgEl.dataset.svgFallbackApplied) return;
         imgEl.dataset.svgFallbackApplied = '1';
         imgEl.src = buildTshirtSvgDataUri();
-      };
-
-      window.__handleKeychainImgError = function (imgEl, variantId) {
-        clauerLocalAvailable = false;
-        if (!imgEl || imgEl.dataset.svgFallbackApplied) return;
-        imgEl.dataset.svgFallbackApplied = '1';
-        imgEl.style.objectPosition = '';
-        imgEl.src = buildKeychainSvgDataUri(variantId || 'all');
       };
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -4561,6 +4797,7 @@
               type="button"
               class="size-pill"
               role="radio"
+              tabindex="${sz === modalSize ? '0' : '-1'}"
               aria-checked="${String(sz === modalSize)}"
               data-modal-size="${sz}"
             >${sz}</button>
@@ -4609,6 +4846,7 @@
             type="button"
             class="modal-color-btn"
             role="radio"
+            tabindex="${v.id === activeVar.id ? '0' : '-1'}"
             aria-checked="${String(v.id === activeVar.id)}"
             data-modal-variant="${v.id}"
           >
@@ -4706,16 +4944,46 @@
         if (detBtn) openProductModal(detBtn.dataset.detailId, detBtn);
       });
 
+      /* Suport de fletxes de teclat i roving tabindex per a radiogroups (WCAG 2.1.1 / WAI-ARIA APG) */
+      document.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        const radio = e.target.closest('[role="radio"]');
+        if (!radio) return;
+        const group = radio.closest('[role="radiogroup"]');
+        if (!group) return;
+        const radios = Array.from(group.querySelectorAll('[role="radio"]'));
+        const idx = radios.indexOf(radio);
+        if (idx === -1) return;
+        e.preventDefault();
+        const inModal = Boolean(radio.closest('#product-modal'));
+        const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+        const next = radios[(idx + dir + radios.length) % radios.length];
+        next.click();
+        let updated = null;
+        if (inModal) {
+          const modalSel = next.dataset.modalVariant
+            ? `[data-modal-variant="${next.dataset.modalVariant}"]`
+            : `[data-modal-size="${next.dataset.modalSize}"]`;
+          updated = productModal.querySelector(modalSel);
+        } else {
+          const cardSel = next.dataset.variantId
+            ? `[data-card-color="${next.dataset.cardColor}"][data-variant-id="${next.dataset.variantId}"]`
+            : `[data-card-size="${next.dataset.cardSize}"][data-size-val="${next.dataset.sizeVal}"]`;
+          updated = gridEl.querySelector(cardSel);
+        }
+        if (updated) updated.focus();
+      });
+
       /* =====================================================================
          4. CISTELLA COMPARTIDA I PERSISTENT (LOCALSTORAGE)
          ===================================================================== */
       const cartBody = document.getElementById('cart-body');
       const cartFoot = document.getElementById('cart-foot');
-      const cartFeedback = document.getElementById('cart-feedback');
       const cartSubtotalVal = document.getElementById('cart-subtotal-val');
       const headerCartAmount = document.getElementById('header-cart-amount');
       const headerCartCount = document.getElementById('header-cart-count');
       const openCartBtn = document.getElementById('open-cart');
+      let orderCompletedMsg = false;
 
       function saveCart() {
         try { localStorage.setItem('nexe_unified_cart', JSON.stringify(cart)); } catch (e) {}
@@ -4749,13 +5017,13 @@
             qty
           });
         }
-        cartFeedback.hidden = true;
+        orderCompletedMsg = false;
         saveCart();
         renderCart();
         const extraLabel = variantObj
           ? ` (${variantObj.label[currentLang]})`
           : (activeSize ? ` (${I18N[currentLang].sizeWord} ${activeSize})` : '');
-        liveRegion.textContent = `${prodName}${extraLabel} (${qty}) afegit a la cistella.`;
+        liveRegion.textContent = `${prodName}${extraLabel} (${qty}) ${I18N[currentLang].addedToCartMsg}`;
       }
 
       function updateCartQty(cartKey, delta) {
@@ -4779,7 +5047,11 @@
 
         if (cart.length === 0) {
           cartFoot.hidden = true;
+          const successHtml = orderCompletedMsg
+            ? `<div class="cart-feedback" role="status">${t.orderSuccess}</div>`
+            : '';
           cartBody.innerHTML = `
+            ${successHtml}
             <div class="cart-empty">
               <p><strong>${t.cartEmpty}</strong></p>
               <a href="#regals-solidaris" class="btn-dona" data-nav-view="shop">${t.visitShop}</a>
@@ -4818,9 +5090,9 @@
               <p class="cart-item__price">${formatPrice(item.price)}</p>
               <div class="cart-item__controls">
                 <div class="qty-group">
-                  <button type="button" class="qty-btn" data-qty-minus="${itemKey}" aria-label="Redueix quantitat de ${displayName}">−</button>
+                  <button type="button" class="qty-btn" data-qty-minus="${itemKey}" aria-label="${t.decreaseQtyOf} ${displayName}">−</button>
                   <span class="qty-val">${item.qty}</span>
-                  <button type="button" class="qty-btn" data-qty-plus="${itemKey}" aria-label="Augmenta quantitat de ${displayName}">+</button>
+                  <button type="button" class="qty-btn" data-qty-plus="${itemKey}" aria-label="${t.increaseQtyOf} ${displayName}">+</button>
                 </div>
                 <button type="button" class="cart-remove" data-remove-id="${itemKey}">${t.remove}</button>
               </div>
@@ -4844,24 +5116,22 @@
       });
 
       document.getElementById('cart-checkout').addEventListener('click', () => {
-        cartFeedback.textContent = I18N[currentLang].orderSuccess;
-        cartFeedback.hidden = false;
+        orderCompletedMsg = true;
         cart = [];
         saveCart();
-        setTimeout(() => {
-          renderCart();
-        }, 2800);
+        renderCart();
+        liveRegion.textContent = I18N[currentLang].orderSuccess;
       });
 
       document.getElementById('cart-clear').addEventListener('click', () => {
+        orderCompletedMsg = false;
         cart = [];
-        cartFeedback.hidden = true;
         saveCart();
         renderCart();
       });
 
       /* =====================================================================
-         5. TRADUCTOR EN VIU (CA / ES / EN)
+         5. TRADUCTOR EN VIU (CA / ES / EN) — WCAG 3.1.1 / 3.1.2
          ===================================================================== */
       function setLanguage(lang) {
         if (!I18N[lang]) return;
@@ -4878,10 +5148,47 @@
           const key = el.dataset.i18n;
           if (dict[key]) el.textContent = dict[key];
         });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.dataset.i18nAria;
+          if (dict[key]) el.setAttribute('aria-label', dict[key]);
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.dataset.i18nAlt;
+          if (dict[key]) el.setAttribute('alt', dict[key]);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.dataset.i18nTitle;
+          if (dict[key]) el.setAttribute('title', dict[key]);
+        });
+
+        /* Tradueix etiquetes dinàmiques del carrusel hero (WCAG 3.1.2) */
+        if (heroSliderEl) heroSliderEl.setAttribute('aria-roledescription', dict.carouselRoleDesc);
+        heroSlides.forEach((s, i) => {
+          s.setAttribute('aria-roledescription', dict.slideRoleDesc);
+          s.setAttribute('aria-label', `${i + 1} ${dict.ofWord} ${heroSlides.length}`);
+        });
+        heroDots.forEach((d, i) => {
+          d.setAttribute('aria-label', `${dict.goToSlide} ${i + 1}`);
+        });
+
+        /* Marca el bloc de notícies originals en català quan la web està en ES o EN (WCAG 3.1.2) */
+        const newsGrid = document.getElementById('news-grid');
+        if (newsGrid) {
+          if (lang === 'ca') newsGrid.removeAttribute('lang');
+          else newsGrid.setAttribute('lang', 'ca');
+        }
+
+        const isShop = !viewShop.hidden;
+        document.title = isShop ? `${dict.shopName} — Nexe Fundació` : dict.pageTitleHome;
 
         closeLangDropdown();
         renderProducts();
         renderCart();
+        syncHeroPause();
         const searchIn = document.getElementById('search-input');
         if (searchIn && dict.searchPlaceholder) searchIn.placeholder = dict.searchPlaceholder;
         const lensHint = document.getElementById('a11y-lens-hint');
@@ -4891,6 +5198,255 @@
 
       document.querySelectorAll('[data-set-lang]').forEach((btn) => {
         btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+      });
+
+      /* =====================================================================
+         6. SUBMENÚS D'ESCRIPTORI, IDIOMA I DRAWERS AMB TRAMPA DE FOCUS I INERT
+         ===================================================================== */
+      const subItems = document.querySelectorAll('.main-nav__item.has-submenu');
+      const langDropdown = document.getElementById('lang-dropdown');
+      const langToggle = document.getElementById('lang-toggle');
+
+      function closeLangDropdown() {
+        langDropdown.classList.remove('is-open');
+        langToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function closeSubmenus() {
+        subItems.forEach((item) => {
+          item.classList.remove('is-open');
+          item.querySelector('.main-nav__btn').setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      subItems.forEach((item) => {
+        const btn = item.querySelector('.main-nav__btn');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !item.classList.contains('is-open');
+          closeSubmenus();
+          closeLangDropdown();
+          if (open) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        item.addEventListener('focusout', (e) => {
+          if (item.classList.contains('is-open') && e.relatedTarget && !item.contains(e.relatedTarget)) {
+            item.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      langToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !langDropdown.classList.contains('is-open');
+        closeSubmenus();
+        closeLangDropdown();
+        if (open) {
+          langDropdown.classList.add('is-open');
+          langToggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      langDropdown.addEventListener('focusout', (e) => {
+        if (langDropdown.classList.contains('is-open') && e.relatedTarget && !langDropdown.contains(e.relatedTarget)) {
+          closeLangDropdown();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.has-submenu')) closeSubmenus();
+        if (!e.target.closest('#lang-dropdown')) closeLangDropdown();
+      });
+
+      const backdrop = document.getElementById('drawer-backdrop');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openMenuBtn = document.getElementById('open-menu');
+      const pageRegions = [
+        document.querySelector('header.site-header'),
+        document.getElementById('content'),
+        document.querySelector('footer.site-footer'),
+        document.querySelector('.floating-dock'),
+        document.getElementById('cookie-bar')
+      ].filter(Boolean);
+      let currentDrawer = null;
+      let lastTrigger = null;
+
+      function setPageInert(state) {
+        pageRegions.forEach((el) => {
+          if (state) el.setAttribute('inert', '');
+          else el.removeAttribute('inert');
+        });
+      }
+
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter((el) => !el.hidden && el.offsetParent !== null);
+      }
+
+      function openDrawer(drawer, trigger) {
+        closeSubmenus();
+        closeLangDropdown();
+        closeA11yPanel(false);
+        if (currentDrawer) closeDrawer(false);
+        currentDrawer = drawer;
+        lastTrigger = trigger;
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        drawer.removeAttribute('inert');
+        drawer.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        setPageInert(true);
+        document.body.style.overflow = 'hidden';
+        const closeBtn = drawer.querySelector('[data-close-drawer]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeDrawer(restoreFocus = true) {
+        if (!currentDrawer) return;
+        if (currentDrawer === cartDrawer && cart.length === 0) {
+          orderCompletedMsg = false;
+        }
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        currentDrawer.classList.remove('is-open');
+        currentDrawer.setAttribute('aria-hidden', 'true');
+        currentDrawer.setAttribute('inert', '');
+        if (lastTrigger) lastTrigger.setAttribute('aria-expanded', 'false');
+        setPageInert(false);
+        document.body.style.overflow = '';
+        const btn = lastTrigger;
+        currentDrawer = null;
+        lastTrigger = null;
+        if (restoreFocus && btn) btn.focus();
+      }
+
+      openMenuBtn.addEventListener('click', () => openDrawer(mobileDrawer, openMenuBtn));
+      openCartBtn.addEventListener('click', () => openDrawer(cartDrawer, openCartBtn));
+      backdrop.addEventListener('click', () => closeDrawer(true));
+      document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', () => closeDrawer(true)));
+
+      document.querySelectorAll('.mob-menu__toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+        });
+      });
+
+      /* Trampa de focus dins del drawer obert + tecla Escape */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && currentDrawer) {
+          const focusables = getFocusable(currentDrawer);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (currentDrawer) {
+            closeDrawer(true);
+            return;
+          }
+          const openSub = document.querySelector('.main-nav__item.is-open');
+          if (openSub) {
+            const btn = openSub.querySelector('.main-nav__btn');
+            closeSubmenus();
+            if (btn) btn.focus();
+            return;
+          }
+          if (langDropdown.classList.contains('is-open')) {
+            closeLangDropdown();
+            langToggle.focus();
+          }
+        }
+      });
+
+      /* =====================================================================
+         7. CARRUSEL HERO (6 DIAPOSITIVES) — WCAG 2.2.2 (PAUSA EN HOVER/FOCUS)
+         ===================================================================== */
+      const heroSliderEl = document.getElementById('hero-slider');
+      const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+      const heroLive = document.getElementById('hero-live');
+      const heroPauseBtn = document.getElementById('hero-pause');
+      const heroIconPause = document.getElementById('hero-icon-pause');
+      const heroIconPlay = document.getElementById('hero-icon-play');
+      let heroIndex = 0;
+      let heroPaused = reducedMotion;
+      let heroHoverOrFocus = false;
+      let heroTimer = null;
+
+      function showHeroSlide(index, announce = false) {
+        heroIndex = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((s, i) => {
+          const active = i === heroIndex;
+          s.classList.toggle('is-active', active);
+          if (active) {
+            s.removeAttribute('aria-hidden');
+            s.removeAttribute('inert');
+          } else {
+            s.setAttribute('aria-hidden', 'true');
+            s.setAttribute('inert', '');
+          }
+        });
+        heroDots.forEach((d, i) => d.setAttribute('aria-current', i === heroIndex ? 'true' : 'false'));
+        if (announce) {
+          const t = I18N[currentLang];
+          heroLive.textContent = `${t.slideWord} ${heroIndex + 1} ${t.ofWord} ${heroSlides.length}`;
+        }
+      }
+
+      function syncHeroPause() {
+        const t = I18N[currentLang];
+        heroPauseBtn.setAttribute('aria-pressed', String(heroPaused));
+        heroPauseBtn.setAttribute('aria-label', heroPaused ? t.heroPlayAria : t.heroPauseAria);
+        heroIconPause.style.display = heroPaused ? 'none' : 'block';
+        heroIconPlay.style.display = heroPaused ? 'block' : 'none';
+      }
+
+      function startHeroTimer() {
+        clearInterval(heroTimer);
+        if (!heroPaused && !heroHoverOrFocus) {
+          heroTimer = setInterval(() => showHeroSlide(heroIndex + 1, false), 5500);
+        }
+      }
+
+      document.getElementById('hero-prev').addEventListener('click', () => { showHeroSlide(heroIndex - 1, true); startHeroTimer(); });
+      document.getElementById('hero-next').addEventListener('click', () => { showHeroSlide(heroIndex + 1, true); startHeroTimer(); });
+      heroDots.forEach((dot) => dot.addEventListener('click', () => { showHeroSlide(Number(dot.dataset.heroTo), true); startHeroTimer(); }));
+      heroPauseBtn.addEventListener('click', () => {
+        heroPaused = !heroPaused;
+        syncHeroPause();
+        if (heroPaused) clearInterval(heroTimer); else startHeroTimer();
+      });
+
+      heroSliderEl.addEventListener('mouseenter', () => { heroHoverOrFocus = true; clearInterval(heroTimer); });
+      heroSliderEl.addEventListener('mouseleave', () => { heroHoverOrFocus = false; startHeroTimer(); });
+      heroSliderEl.addEventListener('focusin', () => { heroHoverOrFocus = true; clearInterval(heroTimer); });
+      heroSliderEl.addEventListener('focusout', (e) => {
+        if (!heroSliderEl.contains(e.relatedTarget)) {
+          heroHoverOrFocus = false;
+          startHeroTimer();
+        }
+      });
+
+      heroSliderEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { showHeroSlide(heroIndex - 1, true); startHeroTimer(); }
+        if (e.key === 'ArrowRight') { showHeroSlide(heroIndex + 1, true); startHeroTimer(); }
       });
 
       /* =====================================================================
@@ -4915,12 +5471,21 @@
         cookieBar.hidden = true;
         updateCookieOffset();
       }
-      function openCookieModal() { if (typeof cookieModal.showModal === 'function') cookieModal.showModal(); }
+      let lastCookieTrigger = null;
+      function openCookieModal(trigger) {
+        lastCookieTrigger = trigger || document.activeElement;
+        if (typeof cookieModal.showModal === 'function') cookieModal.showModal();
+      }
+      cookieModal.addEventListener('close', () => {
+        if (lastCookieTrigger && !cookieBar.hidden && document.contains(lastCookieTrigger)) {
+          lastCookieTrigger.focus();
+        }
+      });
 
       document.getElementById('cookie-accept-all').addEventListener('click', () => { thirdPartyCheck.checked = true; hideCookieBar(); });
       document.getElementById('cookie-accept-necessary').addEventListener('click', () => { thirdPartyCheck.checked = false; hideCookieBar(); });
-      document.getElementById('open-cookie-modal').addEventListener('click', openCookieModal);
-      document.getElementById('open-cookie-modal-inline').addEventListener('click', openCookieModal);
+      document.getElementById('open-cookie-modal').addEventListener('click', (e) => openCookieModal(e.currentTarget));
+      document.getElementById('open-cookie-modal-inline').addEventListener('click', (e) => openCookieModal(e.currentTarget));
       document.getElementById('close-cookie-modal').addEventListener('click', () => cookieModal.close());
       document.getElementById('cookie-save').addEventListener('click', () => { cookieModal.close(); hideCookieBar(); });
       document.getElementById('cookie-modal-all').addEventListener('click', () => { thirdPartyCheck.checked = true; cookieModal.close(); hideCookieBar(); });
@@ -4931,6 +5496,8 @@
       const searchModal = document.getElementById('search-modal');
       const searchInput = document.getElementById('search-input');
       const searchResultsEl = document.getElementById('search-results');
+      const searchStatusEl = document.getElementById('search-status');
+      let lastSearchTrigger = null;
 
       function getSearchItems() {
         const items = [];
@@ -4956,7 +5523,11 @@
         const filtered = q ? all.filter((it) => it.title.toLowerCase().includes(q) || it.meta.toLowerCase().includes(q)) : all.slice(0, 8);
         if (!filtered.length) {
           searchResultsEl.innerHTML = `<p class="search-empty">${I18N[currentLang].searchEmpty}</p>`;
+          if (searchStatusEl) searchStatusEl.textContent = I18N[currentLang].searchEmpty;
           return;
+        }
+        if (searchStatusEl) {
+          searchStatusEl.textContent = q ? `${filtered.length} ${I18N[currentLang].searchResultsFound}` : '';
         }
         searchResultsEl.innerHTML = filtered.map((it, idx) => `
           <button type="button" class="search-result-btn" data-search-idx="${idx}">
@@ -4970,14 +5541,19 @@
         searchResultsEl._items = filtered;
       }
 
-      function openSearchModal() {
+      function openSearchModal(trigger) {
+        lastSearchTrigger = trigger || document.activeElement;
         searchInput.value = '';
         renderSearchResults('');
         if (typeof searchModal.showModal === 'function') searchModal.showModal();
         setTimeout(() => searchInput.focus(), 40);
       }
 
-      document.getElementById('open-search').addEventListener('click', openSearchModal);
+      searchModal.addEventListener('close', () => {
+        if (lastSearchTrigger && document.contains(lastSearchTrigger)) lastSearchTrigger.focus();
+      });
+
+      document.getElementById('open-search').addEventListener('click', (e) => openSearchModal(e.currentTarget));
       document.getElementById('close-search-modal').addEventListener('click', () => searchModal.close());
       searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
       searchResultsEl.addEventListener('click', (e) => {
@@ -4988,10 +5564,11 @@
         if (item && item.action) item.action();
       });
 
+      /* Drecera amb modificador Ctrl+K / Cmd+K (compleix WCAG 2.1.4 Character Key Shortcuts) */
       document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !searchModal.open) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !searchModal.open) {
           e.preventDefault();
-          openSearchModal();
+          openSearchModal(document.activeElement);
         }
       });
 
@@ -5236,7 +5813,7 @@
       startHeroTimer();
       renderProducts();
       renderCart();
-      syncFromHash();
+      syncFromHash(true);
     })();
   </script>
 </body>
